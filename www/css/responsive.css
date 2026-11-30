@@ -1,0 +1,589 @@
+/* =========================================================
+   MEDICAL LEARNING PLATFORM
+   RESPONSIVE STYLESHEET
+   ========================================================= */
+
+
+/* =========================
+   LARGE TABLETS
+========================= */
+
+@media (max-width: 1200px) {
+
+    :root {
+        --sidebar-width: 240px;
+    }
+
+    .page-container {
+        padding: 25px;
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 992px) {
+
+    :root {
+        --sidebar-width: 240px;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+
+        height: 100vh;
+
+        transform: translateX(100%);
+
+        box-shadow: none;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+
+        box-shadow:
+            -15px 0 40px rgba(7, 21, 41, 0.2);
+    }
+
+    .main-content {
+        width: 100%;
+    }
+
+    .topbar {
+        padding: 0 20px;
+    }
+
+    .page-container {
+        padding: 22px;
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================
+   MOBILE SIDEBAR OVERLAY
+========================= */
+
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(7, 21, 41, 0.55);
+
+    z-index: 90;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.25s ease;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    /* LOGIN */
+
+    .login-page {
+        padding: 25px 15px;
+    }
+
+    .login-container {
+        max-width: 430px;
+    }
+
+    .login-card {
+        padding: 25px 20px;
+        border-radius: 22px;
+    }
+
+    .login-brand h1 {
+        font-size: 19px;
+    }
+
+    .brand-logo {
+        width: 70px;
+        height: 70px;
+    }
+
+    .login-card-header h2 {
+        font-size: 21px;
+    }
+
+    .login-features {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+
+    /* SIDEBAR */
+
+    .sidebar {
+        width: 270px;
+        min-width: 270px;
+    }
+
+    .sidebar-brand {
+        padding: 20px;
+    }
+
+
+    /* TOPBAR */
+
+    .topbar {
+        height: 65px;
+        min-height: 65px;
+
+        padding: 0 15px;
+    }
+
+    .topbar-right {
+        gap: 10px;
+    }
+
+    .topbar-left {
+        gap: 8px;
+    }
+
+    .icon-button {
+        width: 38px;
+        height: 38px;
+
+        font-size: 16px;
+    }
+
+    .breadcrumb {
+        font-size: 12px;
+        gap: 6px;
+    }
+
+    .topbar-user {
+        display: none;
+    }
+
+
+    /* PAGE */
+
+    .page-container {
+        padding: 18px 15px;
+    }
+
+    .page-heading {
+        margin-bottom: 22px;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .page-heading p {
+        font-size: 13px;
+    }
+
+
+    /* GRID */
+
+    .grid-4,
+    .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+
+    /* CARDS */
+
+    .card {
+        padding: 18px;
+        border-radius: 17px;
+    }
+
+    .card-title {
+        font-size: 16px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+
+    /* SPECIALTY */
+
+    .specialty-card-cover {
+        height: 120px;
+    }
+
+    .specialty-card-content {
+        padding: 15px;
+    }
+
+    .specialty-icon {
+        width: 45px;
+        height: 45px;
+
+        border-radius: 13px;
+
+        font-size: 21px;
+        margin-bottom: 10px;
+    }
+
+    .specialty-card h3 {
+        font-size: 14px;
+    }
+
+    .specialty-card p {
+        font-size: 11px;
+    }
+
+    .specialty-meta {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+
+    /* LESSONS */
+
+    .lesson-image {
+        height: 145px;
+    }
+
+    .lesson-content {
+        padding: 15px;
+    }
+
+    .lesson-content h3 {
+        font-size: 14px;
+    }
+
+    .lesson-content p {
+        font-size: 11px;
+    }
+
+
+    /* INTERACTIVE */
+
+    .interactive-card {
+        padding: 20px;
+    }
+
+    .interactive-card h3 {
+        font-size: 16px;
+    }
+
+    .interactive-card p {
+        font-size: 12px;
+    }
+
+
+    /* ADMIN */
+
+    .admin-panel {
+        padding: 18px;
+    }
+
+    .admin-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-actions {
+        width: 100%;
+    }
+
+    .admin-actions .btn {
+        flex: 1;
+    }
+
+
+    /* SEARCH */
+
+    .search-box {
+        max-width: 100%;
+    }
+
+
+    /* MODAL */
+
+    .modal-overlay {
+        padding: 12px;
+    }
+
+    .modal-container {
+        max-height: 92vh;
+        border-radius: 18px;
+    }
+
+    .modal-header {
+        padding: 18px;
+    }
+
+    .modal-content {
+        padding: 18px;
+    }
+
+    .modal-footer {
+        padding: 15px 18px;
+    }
+
+
+    /* TABLE */
+
+    .table-container {
+        border-radius: 12px;
+    }
+
+
+    /* TOAST */
+
+    .toast-container {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .toast {
+        width: 100%;
+        max-width: none;
+    }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    .page-container {
+        padding: 14px 12px;
+    }
+
+    .topbar {
+        padding: 0 12px;
+    }
+
+    .breadcrumb {
+        max-width: 180px;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .grid-4,
+    .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .specialty-card {
+        display: flex;
+        align-items: stretch;
+    }
+
+    .specialty-card-cover {
+        width: 115px;
+        min-width: 115px;
+        height: auto;
+        min-height: 140px;
+    }
+
+    .specialty-card-content {
+        flex: 1;
+        padding: 14px;
+    }
+
+    .specialty-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .specialty-card h3 {
+        font-size: 13px;
+    }
+
+    .specialty-card p {
+        font-size: 10px;
+        line-height: 1.7;
+    }
+
+    .specialty-meta {
+        font-size: 10px;
+    }
+
+    .login-card {
+        padding: 22px 17px;
+    }
+
+    .login-features {
+        gap: 8px;
+    }
+
+    .login-feature {
+        padding: 10px 5px;
+        font-size: 11px;
+    }
+
+    .page-heading h1 {
+        font-size: 21px;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+    .btn {
+        padding: 11px 15px;
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================
+   VERY SMALL SCREENS
+========================= */
+
+@media (max-width: 360px) {
+
+    .sidebar {
+        width: 250px;
+        min-width: 250px;
+    }
+
+    .login-brand h1 {
+        font-size: 17px;
+    }
+
+    .login-card-header h2 {
+        font-size: 19px;
+    }
+
+    .form-group input {
+        height: 48px;
+    }
+
+    .topbar-left {
+        gap: 5px;
+    }
+
+    .icon-button {
+        width: 35px;
+        height: 35px;
+    }
+
+}
+
+
+/* =========================
+   LANDSCAPE MOBILE
+========================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .login-page {
+        align-items: flex-start;
+    }
+
+    .login-container {
+        max-width: 650px;
+    }
+
+    .login-brand {
+        margin-bottom: 15px;
+    }
+
+    .brand-logo {
+        width: 55px;
+        height: 55px;
+        margin-bottom: 10px;
+    }
+
+    .login-card {
+        padding: 20px;
+    }
+
+    .login-features {
+        margin-top: 15px;
+    }
+
+}
+
+
+/* =========================
+   PRINT
+========================= */
+
+@media print {
+
+    .sidebar,
+    .topbar,
+    .sidebar-overlay,
+    .modal-overlay,
+    .toast-container,
+    .logout-button {
+        display: none !important;
+    }
+
+    .main-app {
+        display: block;
+    }
+
+    .main-content {
+        width: 100%;
+    }
+
+    .page-container {
+        padding: 0;
+    }
+
+    body {
+        background: white;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+}
