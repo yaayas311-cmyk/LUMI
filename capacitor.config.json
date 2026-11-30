@@ -1,0 +1,9 @@
+
+{
+  "appId": "com.medicallearninghub.app",
+  "appName": "Medical Learning Hub",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
