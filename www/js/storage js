@@ -1,0 +1,1282 @@
+/* =========================================================
+   MEDICAL LEARNING PLATFORM
+   STORAGE SYSTEM
+   ========================================================= */
+
+(function () {
+
+    "use strict";
+
+
+    /* =====================================================
+       1. STORAGE KEYS
+    ===================================================== */
+
+    const STORAGE_KEYS = {
+
+        student: "medicalPlatform_student",
+
+        specialties: "medicalPlatform_specialties",
+
+        lessons: "medicalPlatform_lessons",
+
+        exams: "medicalPlatform_exams",
+
+        favorites: "medicalPlatform_favorites",
+
+        notes: "medicalPlatform_notes",
+
+        progress: "medicalPlatform_progress",
+
+        settings: "medicalPlatform_settings",
+
+        notifications: "medicalPlatform_notifications",
+
+        history: "medicalPlatform_history"
+
+    };
+
+
+    /* =====================================================
+       2. DEFAULT DATA
+    ===================================================== */
+
+    const DEFAULT_SETTINGS = {
+
+        platformName: "MEDICAL LEARNING",
+
+        platformNameArabic: "المنصة الطبية التعليمية",
+
+        theme: "dark",
+
+        language: "ar",
+
+        notifications: true,
+
+        sound: false,
+
+        examSettings: {
+
+            defaultDuration: 30,
+
+            passingScore: 50,
+
+            showAnswersAfterExam: true
+
+        }
+
+    };
+
+
+    /* =====================================================
+       3. STORAGE HELPERS
+    ===================================================== */
+
+    function getData(key, defaultValue = null) {
+
+        try {
+
+            const value = localStorage.getItem(key);
+
+            if (value === null) {
+                return defaultValue;
+            }
+
+            return JSON.parse(value);
+
+        } catch (error) {
+
+            console.error("Storage read error:", key, error);
+
+            return defaultValue;
+
+        }
+
+    }
+
+
+    function setData(key, value) {
+
+        try {
+
+            localStorage.setItem(
+                key,
+                JSON.stringify(value)
+            );
+
+            return true;
+
+        } catch (error) {
+
+            console.error("Storage save error:", key, error);
+
+            return false;
+
+        }
+
+    }
+
+
+    function removeData(key) {
+
+        try {
+
+            localStorage.removeItem(key);
+
+            return true;
+
+        } catch (error) {
+
+            console.error("Storage remove error:", key, error);
+
+            return false;
+
+        }
+
+    }
+
+
+    /* =====================================================
+       4. UNIQUE ID GENERATOR
+    ===================================================== */
+
+    function createID(prefix = "item") {
+
+        return prefix + "_" +
+            Date.now().toString(36) +
+            "_" +
+            Math.random().toString(36).substring(2, 9);
+
+    }
+
+
+    /* =====================================================
+       5. STUDENT DATA
+    ===================================================== */
+
+    function saveStudent(student) {
+
+        const studentData = {
+
+            id: student.id || createID("student"),
+
+            name: student.name || "",
+
+            code: student.code || "",
+
+            avatar: student.avatar || "",
+
+            role: student.role || "student",
+
+            createdAt: student.createdAt || new Date().toISOString(),
+
+            lastLogin: new Date().toISOString()
+
+        };
+
+        return setData(
+            STORAGE_KEYS.student,
+            studentData
+        );
+
+    }
+
+
+    function getStudent() {
+
+        return getData(
+            STORAGE_KEYS.student,
+            null
+        );
+
+    }
+
+
+    function updateStudent(updates) {
+
+        const currentStudent = getStudent();
+
+        if (!currentStudent) {
+            return false;
+        }
+
+        const updatedStudent = {
+
+            ...currentStudent,
+
+            ...updates,
+
+            updatedAt: new Date().toISOString()
+
+        };
+
+        return setData(
+            STORAGE_KEYS.student,
+            updatedStudent
+        );
+
+    }
+
+
+    function deleteStudent() {
+
+        return removeData(
+            STORAGE_KEYS.student
+        );
+
+    }
+
+
+    /* =====================================================
+       6. SPECIALTIES
+    ===================================================== */
+
+    function getSpecialties() {
+
+        return getData(
+            STORAGE_KEYS.specialties,
+            []
+        );
+
+    }
+
+
+    function saveSpecialties(specialties) {
+
+        return setData(
+            STORAGE_KEYS.specialties,
+            specialties
+        );
+
+    }
+
+
+    function getSpecialty(id) {
+
+        return getSpecialties().find(
+            specialty => specialty.id === id
+        ) || null;
+
+    }
+
+
+    function addSpecialty(specialty) {
+
+        const specialties = getSpecialties();
+
+        const newSpecialty = {
+
+            id: specialty.id || createID("specialty"),
+
+            name: specialty.name || "",
+
+            nameArabic: specialty.nameArabic || "",
+
+            description: specialty.description || "",
+
+            icon: specialty.icon || "🎓",
+
+            iconImage: specialty.iconImage || "",
+
+            coverImage: specialty.coverImage || "",
+
+            backgroundImage: specialty.backgroundImage || "",
+
+            color: specialty.color || "#0c8fc7",
+
+            category: specialty.category || "medical",
+
+            active: specialty.active !== false,
+
+            order: specialty.order ?? specialties.length,
+
+            createdAt: new Date().toISOString(),
+
+            updatedAt: new Date().toISOString()
+
+        };
+
+        specialties.push(newSpecialty);
+
+        const saved = saveSpecialties(specialties);
+
+        return saved ? newSpecialty : null;
+
+    }
+
+
+    function updateSpecialty(id, updates) {
+
+        const specialties = getSpecialties();
+
+        const index = specialties.findIndex(
+            specialty => specialty.id === id
+        );
+
+        if (index === -1) {
+            return false;
+        }
+
+        specialties[index] = {
+
+            ...specialties[index],
+
+            ...updates,
+
+            updatedAt: new Date().toISOString()
+
+        };
+
+        return saveSpecialties(specialties);
+
+    }
+
+
+    function deleteSpecialty(id) {
+
+        const specialties = getSpecialties().filter(
+            specialty => specialty.id !== id
+        );
+
+        return saveSpecialties(specialties);
+
+    }
+
+
+    /* =====================================================
+       7. LESSONS
+    ===================================================== */
+
+    function getLessons() {
+
+        return getData(
+            STORAGE_KEYS.lessons,
+            []
+        );
+
+    }
+
+
+    function saveLessons(lessons) {
+
+        return setData(
+            STORAGE_KEYS.lessons,
+            lessons
+        );
+
+    }
+
+
+    function getLesson(id) {
+
+        return getLessons().find(
+            lesson => lesson.id === id
+        ) || null;
+
+    }
+
+
+    function getLessonsBySpecialty(specialtyId) {
+
+        return getLessons().filter(
+            lesson => lesson.specialtyId === specialtyId
+        );
+
+    }
+
+
+    function addLesson(lesson) {
+
+        const lessons = getLessons();
+
+        const newLesson = {
+
+            id: lesson.id || createID("lesson"),
+
+            specialtyId: lesson.specialtyId || "",
+
+            title: lesson.title || "",
+
+            titleArabic: lesson.titleArabic || "",
+
+            description: lesson.description || "",
+
+            content: lesson.content || "",
+
+            coverImage: lesson.coverImage || "",
+
+            slides: lesson.slides || [],
+
+            order: lesson.order ?? lessons.length,
+
+            active: lesson.active !== false,
+
+            createdAt: new Date().toISOString(),
+
+            updatedAt: new Date().toISOString()
+
+        };
+
+        lessons.push(newLesson);
+
+        const saved = saveLessons(lessons);
+
+        return saved ? newLesson : null;
+
+    }
+
+
+    function updateLesson(id, updates) {
+
+        const lessons = getLessons();
+
+        const index = lessons.findIndex(
+            lesson => lesson.id === id
+        );
+
+        if (index === -1) {
+            return false;
+        }
+
+        lessons[index] = {
+
+            ...lessons[index],
+
+            ...updates,
+
+            updatedAt: new Date().toISOString()
+
+        };
+
+        return saveLessons(lessons);
+
+    }
+
+
+    function deleteLesson(id) {
+
+        const lessons = getLessons().filter(
+            lesson => lesson.id !== id
+        );
+
+        return saveLessons(lessons);
+
+    }
+
+
+    /* =====================================================
+       8. EXAMS
+    ===================================================== */
+
+    function getExams() {
+
+        return getData(
+            STORAGE_KEYS.exams,
+            []
+        );
+
+    }
+
+
+    function saveExams(exams) {
+
+        return setData(
+            STORAGE_KEYS.exams,
+            exams
+        );
+
+    }
+
+
+    function getExam(id) {
+
+        return getExams().find(
+            exam => exam.id === id
+        ) || null;
+
+    }
+
+
+    function getExamsBySpecialty(specialtyId) {
+
+        return getExams().filter(
+            exam => exam.specialtyId === specialtyId
+        );
+
+    }
+
+
+    function addExam(exam) {
+
+        const exams = getExams();
+
+        const newExam = {
+
+            id: exam.id || createID("exam"),
+
+            specialtyId: exam.specialtyId || "",
+
+            lessonId: exam.lessonId || "",
+
+            title: exam.title || "",
+
+            titleArabic: exam.titleArabic || "",
+
+            description: exam.description || "",
+
+            type: exam.type || "mixed",
+
+            questions: exam.questions || [],
+
+            duration: exam.duration || 30,
+
+            passingScore: exam.passingScore ?? 50,
+
+            randomQuestions: exam.randomQuestions || false,
+
+            active: exam.active !== false,
+
+            createdAt: new Date().toISOString(),
+
+            updatedAt: new Date().toISOString()
+
+        };
+
+        exams.push(newExam);
+
+        const saved = saveExams(exams);
+
+        return saved ? newExam : null;
+
+    }
+
+
+    function updateExam(id, updates) {
+
+        const exams = getExams();
+
+        const index = exams.findIndex(
+            exam => exam.id === id
+        );
+
+        if (index === -1) {
+            return false;
+        }
+
+        exams[index] = {
+
+            ...exams[index],
+
+            ...updates,
+
+            updatedAt: new Date().toISOString()
+
+        };
+
+        return saveExams(exams);
+
+    }
+
+
+    function deleteExam(id) {
+
+        const exams = getExams().filter(
+            exam => exam.id !== id
+        );
+
+        return saveExams(exams);
+
+    }
+
+
+    /* =====================================================
+       9. FAVORITES
+    ===================================================== */
+
+    function getFavorites() {
+
+        return getData(
+            STORAGE_KEYS.favorites,
+            []
+        );
+
+    }
+
+
+    function isFavorite(itemId) {
+
+        return getFavorites().some(
+            item => item.id === itemId
+        );
+
+    }
+
+
+    function addFavorite(item) {
+
+        const favorites = getFavorites();
+
+        if (favorites.some(
+            favorite => favorite.id === item.id
+        )) {
+            return false;
+        }
+
+        favorites.push({
+
+            id: item.id,
+
+            type: item.type || "lesson",
+
+            title: item.title || "",
+
+            specialtyId: item.specialtyId || "",
+
+            addedAt: new Date().toISOString()
+
+        });
+
+        return setData(
+            STORAGE_KEYS.favorites,
+            favorites
+        );
+
+    }
+
+
+    function removeFavorite(itemId) {
+
+        const favorites = getFavorites().filter(
+            favorite => favorite.id !== itemId
+        );
+
+        return setData(
+            STORAGE_KEYS.favorites,
+            favorites
+        );
+
+    }
+
+
+    function toggleFavorite(item) {
+
+        if (isFavorite(item.id)) {
+
+            removeFavorite(item.id);
+
+            return false;
+
+        }
+
+        addFavorite(item);
+
+        return true;
+
+    }
+
+
+    /* =====================================================
+       10. NOTES
+    ===================================================== */
+
+    function getNotes() {
+
+        return getData(
+            STORAGE_KEYS.notes,
+            []
+        );
+
+    }
+
+
+    function addNote(note) {
+
+        const notes = getNotes();
+
+        const newNote = {
+
+            id: createID("note"),
+
+            title: note.title || "",
+
+            content: note.content || "",
+
+            specialtyId: note.specialtyId || "",
+
+            lessonId: note.lessonId || "",
+
+            createdAt: new Date().toISOString(),
+
+            updatedAt: new Date().toISOString()
+
+        };
+
+        notes.push(newNote);
+
+        const saved = setData(
+            STORAGE_KEYS.notes,
+            notes
+        );
+
+        return saved ? newNote : null;
+
+    }
+
+
+    function updateNote(id, updates) {
+
+        const notes = getNotes();
+
+        const index = notes.findIndex(
+            note => note.id === id
+        );
+
+        if (index === -1) {
+            return false;
+        }
+
+        notes[index] = {
+
+            ...notes[index],
+
+            ...updates,
+
+            updatedAt: new Date().toISOString()
+
+        };
+
+        return setData(
+            STORAGE_KEYS.notes,
+            notes
+        );
+
+    }
+
+
+    function deleteNote(id) {
+
+        const notes = getNotes().filter(
+            note => note.id !== id
+        );
+
+        return setData(
+            STORAGE_KEYS.notes,
+            notes
+        );
+
+    }
+
+
+    /* =====================================================
+       11. LEARNING PROGRESS
+    ===================================================== */
+
+    function getProgress() {
+
+        return getData(
+            STORAGE_KEYS.progress,
+            {}
+        );
+
+    }
+
+
+    function getLessonProgress(lessonId) {
+
+        const progress = getProgress();
+
+        return progress[lessonId] || {
+
+            completed: false,
+
+            percentage: 0,
+
+            lastViewed: null
+
+        };
+
+    }
+
+
+    function updateLessonProgress(lessonId, updates) {
+
+        const progress = getProgress();
+
+        progress[lessonId] = {
+
+            ...progress[lessonId],
+
+            ...updates,
+
+            lastViewed: new Date().toISOString()
+
+        };
+
+        return setData(
+            STORAGE_KEYS.progress,
+            progress
+        );
+
+    }
+
+
+    function completeLesson(lessonId) {
+
+        return updateLessonProgress(
+            lessonId,
+            {
+                completed: true,
+                percentage: 100
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       12. EXAM HISTORY
+    ===================================================== */
+
+    function getExamHistory() {
+
+        return getData(
+            STORAGE_KEYS.history,
+            []
+        );
+
+    }
+
+
+    function saveExamResult(result) {
+
+        const history = getExamHistory();
+
+        const newResult = {
+
+            id: createID("result"),
+
+            examId: result.examId || "",
+
+            specialtyId: result.specialtyId || "",
+
+            studentId: result.studentId || "",
+
+            score: result.score || 0,
+
+            total: result.total || 0,
+
+            percentage: result.percentage || 0,
+
+            passed: result.passed || false,
+
+            answers: result.answers || [],
+
+            completedAt: new Date().toISOString()
+
+        };
+
+        history.push(newResult);
+
+        const saved = setData(
+            STORAGE_KEYS.history,
+            history
+        );
+
+        return saved ? newResult : null;
+
+    }
+
+
+    /* =====================================================
+       13. SETTINGS
+    ===================================================== */
+
+    function getSettings() {
+
+        return getData(
+            STORAGE_KEYS.settings,
+            DEFAULT_SETTINGS
+        );
+
+    }
+
+
+    function saveSettings(settings) {
+
+        const currentSettings = getSettings();
+
+        const updatedSettings = {
+
+            ...currentSettings,
+
+            ...settings
+
+        };
+
+        return setData(
+            STORAGE_KEYS.settings,
+            updatedSettings
+        );
+
+    }
+
+
+    function updateSettings(updates) {
+
+        const currentSettings = getSettings();
+
+        return saveSettings({
+
+            ...currentSettings,
+
+            ...updates
+
+        });
+
+    }
+
+
+    /* =====================================================
+       14. NOTIFICATIONS
+    ===================================================== */
+
+    function getNotifications() {
+
+        return getData(
+            STORAGE_KEYS.notifications,
+            []
+        );
+
+    }
+
+
+    function addNotification(notification) {
+
+        const notifications = getNotifications();
+
+        const newNotification = {
+
+            id: createID("notification"),
+
+            title: notification.title || "",
+
+            message: notification.message || "",
+
+            type: notification.type || "info",
+
+            read: false,
+
+            createdAt: new Date().toISOString()
+
+        };
+
+        notifications.unshift(newNotification);
+
+        return setData(
+            STORAGE_KEYS.notifications,
+            notifications
+        );
+
+    }
+
+
+    function markNotificationRead(id) {
+
+        const notifications = getNotifications();
+
+        const notification = notifications.find(
+            item => item.id === id
+        );
+
+        if (!notification) {
+            return false;
+        }
+
+        notification.read = true;
+
+        return setData(
+            STORAGE_KEYS.notifications,
+            notifications
+        );
+
+    }
+
+
+    function clearNotifications() {
+
+        return setData(
+            STORAGE_KEYS.notifications,
+            []
+        );
+
+    }
+
+
+    /* =====================================================
+       15. BACKUP AND RESTORE
+    ===================================================== */
+
+    function exportBackup() {
+
+        const backup = {
+
+            platform: "MEDICAL LEARNING PLATFORM",
+
+            version: "1.0",
+
+            exportedAt: new Date().toISOString(),
+
+            data: {
+
+                student: getStudent(),
+
+                specialties: getSpecialties(),
+
+                lessons: getLessons(),
+
+                exams: getExams(),
+
+                favorites: getFavorites(),
+
+                notes: getNotes(),
+
+                progress: getProgress(),
+
+                settings: getSettings(),
+
+                notifications: getNotifications(),
+
+                history: getExamHistory()
+
+            }
+
+        };
+
+        return backup;
+
+    }
+
+
+    function restoreBackup(backup) {
+
+        if (!backup || !backup.data) {
+
+            return {
+                success: false,
+                message: "ملف النسخة الاحتياطية غير صالح"
+            };
+
+        }
+
+
+        const data = backup.data;
+
+
+        const operations = [
+
+            [STORAGE_KEYS.student, data.student],
+
+            [STORAGE_KEYS.specialties, data.specialties],
+
+            [STORAGE_KEYS.lessons, data.lessons],
+
+            [STORAGE_KEYS.exams, data.exams],
+
+            [STORAGE_KEYS.favorites, data.favorites],
+
+            [STORAGE_KEYS.notes, data.notes],
+
+            [STORAGE_KEYS.progress, data.progress],
+
+            [STORAGE_KEYS.settings, data.settings],
+
+            [STORAGE_KEYS.notifications, data.notifications],
+
+            [STORAGE_KEYS.history, data.history]
+
+        ];
+
+
+        for (const [key, value] of operations) {
+
+            if (value !== undefined) {
+
+                const success = setData(key, value);
+
+                if (!success) {
+
+                    return {
+                        success: false,
+                        message: "حدث خطأ أثناء استعادة البيانات"
+                    };
+
+                }
+
+            }
+
+        }
+
+
+        return {
+
+            success: true,
+
+            message: "تم استعادة البيانات بنجاح"
+
+        };
+
+    }
+
+
+    /* =====================================================
+       16. CLEAR ALL DATA
+    ===================================================== */
+
+    function clearAllData() {
+
+        Object.values(STORAGE_KEYS).forEach(
+            key => removeData(key)
+        );
+
+        return true;
+
+    }
+
+
+    /* =====================================================
+       17. STORAGE INFORMATION
+    ===================================================== */
+
+    function getStorageInfo() {
+
+        let totalSize = 0;
+
+        Object.values(STORAGE_KEYS).forEach(key => {
+
+            const value = localStorage.getItem(key);
+
+            if (value) {
+
+                totalSize += value.length * 2;
+
+            }
+
+        });
+
+
+        return {
+
+            bytes: totalSize,
+
+            kilobytes: Math.round(
+                totalSize / 1024
+            ),
+
+            megabytes: (
+                totalSize / (1024 * 1024)
+            ).toFixed(2)
+
+        };
+
+    }
+
+
+    /* =====================================================
+       18. PUBLIC API
+    ===================================================== */
+
+    window.MEDStorage = {
+
+        // General
+        createID,
+
+        getData,
+        setData,
+        removeData,
+
+        // Student
+        saveStudent,
+        getStudent,
+        updateStudent,
+        deleteStudent,
+
+        // Specialties
+        getSpecialties,
+        saveSpecialties,
+        getSpecialty,
+        addSpecialty,
+        updateSpecialty,
+        deleteSpecialty,
+
+        // Lessons
+        getLessons,
+        saveLessons,
+        getLesson,
+        getLessonsBySpecialty,
+        addLesson,
+        updateLesson,
+        deleteLesson,
+
+        // Exams
+        getExams,
+        saveExams,
+        getExam,
+        getExamsBySpecialty,
+        addExam,
+        updateExam,
+        deleteExam,
+
+        // Favorites
+        getFavorites,
+        isFavorite,
+        addFavorite,
+        removeFavorite,
+        toggleFavorite,
+
+        // Notes
+        getNotes,
+        addNote,
+        updateNote,
+        deleteNote,
+
+        // Progress
+        getProgress,
+        getLessonProgress,
+        updateLessonProgress,
+        completeLesson,
+
+        // Exam History
+        getExamHistory,
+        saveExamResult,
+
+        // Settings
+        getSettings,
+        saveSettings,
+        updateSettings,
+
+        // Notifications
+        getNotifications,
+        addNotification,
+        markNotificationRead,
+        clearNotifications,
+
+        // Backup
+        exportBackup,
+        restoreBackup,
+
+        // System
+        clearAllData,
+        getStorageInfo
+
+    };
+
+
+    /* =====================================================
+       19. INITIALIZATION
+    ===================================================== */
+
+    console.log(
+        "MEDStorage initialized successfully"
+    );
+
+})();
