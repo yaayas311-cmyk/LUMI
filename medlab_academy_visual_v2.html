@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEDLAB ACADEMY V2 | الأكاديمية الطبية المختبرية</title>
+<style>
+:root{--navy:#061a32;--navy2:#082846;--panel:#0b2948;--panel2:#0d3557;--cyan:#20d8f3;--cyan2:#08aee1;--line:#2b83b5;--text:#eaf8ff;--muted:#a8c7dc;--shadow:0 18px 55px #0007}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#0d4670 0,transparent 34%),linear-gradient(145deg,#031326,#061e39 55%,#031326);color:var(--text);font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit;text-decoration:none}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:linear-gradient(180deg,#071b31f5,#082b4af5);border-left:1px solid #2a81ad;position:fixed;inset:0 0 0 auto;z-index:20;padding:16px 12px;overflow:auto;box-shadow:8px 0 25px #0002}
+.brand{display:flex;align-items:center;gap:10px;padding:9px 8px 18px;border-bottom:1px solid #1d5d83;margin-bottom:14px}.brandicon{width:48px;height:48px;border:2px solid var(--cyan);border-radius:14px;display:grid;place-items:center;font-size:25px;color:var(--cyan);box-shadow:0 0 18px #20d8f344}.brand h1{font-size:17px;line-height:1.2;margin:0;letter-spacing:.3px}.brand h1 span{color:var(--cyan);display:block}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.nav{display:grid;gap:5px}.nav button{background:transparent;border:1px solid transparent;padding:11px 12px;text-align:right;border-radius:12px;color:#d4eaf7;display:flex;align-items:center;gap:12px;font-size:14px;transition:.2s}.nav button:hover,.nav button.active{background:linear-gradient(90deg,#0b4772,#087eb0);border-color:#27c9ed;box-shadow:0 0 14px #13bce633}.nav .ico{width:26px;text-align:center;font-size:19px;color:#9feaff}
+.main{margin-right:245px;width:calc(100% - 245px);padding:0 18px 32px}.topbar{height:70px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #1b5c83;position:sticky;top:0;background:#051a31e8;backdrop-filter:blur(12px);z-index:15}.hamb{display:none;background:none;border:0;font-size:24px}.search{flex:1;max-width:520px;position:relative}.search input{width:100%;background:#0b2a48;border:1px solid #4c8cb2;border-radius:30px;padding:12px 42px 12px 16px;color:white;outline:none}.search span{position:absolute;right:15px;top:11px}.top-actions{display:flex;gap:8px;align-items:center}.pillbtn{border:1px solid #478bb1;background:#092947;border-radius:24px;padding:9px 13px}.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#0e9dc8,#17385a);border:2px solid #71dcf2;display:grid;place-items:center;font-weight:bold}.student{font-size:12px;color:#c4d8e6;line-height:1.5}.student b{color:white;font-size:13px}
+.hero{margin-top:14px;border:1px solid #3a9dc7;border-radius:22px;overflow:hidden;min-height:245px;background:linear-gradient(90deg,#05233df0 0%,#062945e8 46%,#05233d70 100%),url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1600&q=85') center/cover;display:flex;align-items:center;padding:28px 32px;position:relative;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#06b9ec18);pointer-events:none}.hero-content{position:relative;z-index:1;max-width:600px}.hero-logo{display:flex;align-items:center;gap:12px;color:var(--cyan);font-size:37px;font-weight:900;letter-spacing:1px}.hero-logo span{color:white}.hero h2{margin:2px 0 7px;font-size:26px}.hero p{color:#c5e2f1;margin:0 0 18px}.hero .tagline{font-size:13px;letter-spacing:2px;color:#65dff5;margin-bottom:20px}.actions{display:flex;gap:10px;flex-wrap:wrap}.primary{background:linear-gradient(90deg,#10c6e7,#06a7db);color:#03203a;border:0;border-radius:28px;padding:12px 20px;font-weight:800;box-shadow:0 0 22px #0fc5e944}.secondary{background:#071c33d9;border:1px solid #4c9ec6;border-radius:28px;padding:12px 18px}
+.quick{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;margin:12px 0}.quick-card{background:linear-gradient(160deg,#0d3558,#08243f);border:1px solid #367fa8;border-radius:15px;padding:12px 6px;text-align:center;min-height:84px;transition:.2s}.quick-card:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 8px 20px #00c8ff22}.quick-card .qico{font-size:25px;color:#b3edff}.quick-card p{font-size:12px;margin:6px 0 0}
+.content-grid{display:grid;grid-template-columns:1fr 155px;gap:12px}.section{background:linear-gradient(160deg,#0a2b49,#06213b);border:1px solid #2b78a2;border-radius:18px;padding:14px;margin-bottom:12px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.section-head h3{margin:0;font-size:18px}.section-head small{color:#79dff4}.specialties{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}.spec{background:#092d4c;border:1px solid #397fa7;border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s;min-width:0}.spec:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 7px 18px #00b9ef2b}.spec .img{height:76px;background-size:cover;background-position:center;position:relative}.spec .img:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#05213d66,transparent)}.spec label{display:block;padding:7px 4px;text-align:center;font-size:10px;line-height:1.25;min-height:34px;cursor:pointer}
+.library{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.library .spec .img{height:82px}.library .spec label{font-size:11px}.interactive{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.interactive .spec .img{height:100px}.interactive .spec label{font-size:12px}
+.progress{background:linear-gradient(180deg,#0b3454,#06233e);border:1px solid #367fa8;border-radius:18px;padding:15px;text-align:center;position:sticky;top:84px;height:max-content}.ring{width:105px;height:105px;border-radius:50%;margin:10px auto;background:conic-gradient(var(--cyan) 0 78%,#204b6a 78%);display:grid;place-items:center;position:relative}.ring:before{content:"";position:absolute;inset:9px;background:#082742;border-radius:50%}.ring strong{position:relative;font-size:25px}.progress-stat{border-top:1px solid #1c587c;padding:10px 0;text-align:right;font-size:12px;color:#d4eaf7}.progress-stat b{color:#4ce0f6}
+.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.page-title{display:flex;align-items:center;justify-content:space-between;margin:20px 0 15px}.page-title h2{margin:0}.back{border:1px solid #4c9fc8;background:#092c49;padding:9px 15px;border-radius:25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.module-card{background:linear-gradient(155deg,#0d3658,#07233e);border:1px solid #347fa7;border-radius:16px;padding:16px;cursor:pointer;transition:.2s}.module-card:hover{border-color:var(--cyan);transform:translateY(-3px)}.module-card .big{font-size:32px}.module-card h3{margin:8px 0}.module-card p{font-size:13px;color:var(--muted);margin:0}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#0009;z-index:50;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(600px,100%);background:linear-gradient(150deg,#0b3455,#051b31);border:1px solid #35b8e6;border-radius:20px;padding:22px;box-shadow:0 20px 70px #0009}.modal h2{margin-top:0}.modal .close{float:left;background:transparent;border:0;font-size:24px}.modal-body{color:#c7e3f2;line-height:1.8}.toast{position:fixed;bottom:20px;left:20px;background:#0a4266;border:1px solid var(--cyan);padding:12px 18px;border-radius:12px;display:none;z-index:70}.toast.show{display:block;animation:fade .2s}
+.login{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#031426e9,#05294be8),url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1600&q=85') center/cover;display:flex;align-items:center;justify-content:center;padding:20px}.login-card{width:min(600px,100%);border:1px solid #4aa5d0;border-radius:28px;padding:30px;background:#082747d9;backdrop-filter:blur(15px);box-shadow:0 20px 70px #0008;text-align:center}.login-card .brandbig{font-size:38px;font-weight:900;color:white}.brandbig span{color:var(--cyan)}.login-card h2{font-size:30px;margin:18px 0 5px}.login-card p{color:#c1dce9}.login-card input{width:100%;background:#09243e;border:1px solid #5b9cbe;border-radius:14px;padding:14px;color:white;margin:9px 0;text-align:right}.login-card .primary{width:100%;margin-top:10px}.login-features{display:flex;justify-content:space-around;gap:8px;margin-top:25px;padding-top:18px;border-top:1px solid #317da3;flex-wrap:wrap}.login-features div{font-size:12px;color:#d7eff8}.login-features span{display:block;font-size:23px;margin-bottom:5px}
+@media(max-width:1100px){.specialties{grid-template-columns:repeat(4,1fr)}.quick{grid-template-columns:repeat(4,1fr)}.library{grid-template-columns:repeat(3,1fr)}.interactive{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){.sidebar{transform:translateX(100%);transition:.25s;width:250px}.sidebar.open{transform:translateX(0)}.main{margin-right:0;width:100%;padding:0 10px 20px}.hamb{display:block}.topbar{gap:8px}.student{display:none}.hero{padding:20px;min-height:250px}.hero-logo{font-size:26px}.hero h2{font-size:22px}.content-grid{grid-template-columns:1fr}.progress{position:static;display:grid;grid-template-columns:130px 1fr;align-items:center;text-align:right}.ring{margin:0}.quick{grid-template-columns:repeat(4,1fr)}.specialties{grid-template-columns:repeat(3,1fr)}.interactive{grid-template-columns:repeat(2,1fr}}
+@media(max-width:480px){.top-actions .pillbtn:nth-child(2){display:none}.quick{grid-template-columns:repeat(3,1fr)}.hero{min-height:280px}.hero-logo{font-size:22px}.hero h2{font-size:20px}.specialties{grid-template-columns:repeat(2,1fr)}.library{grid-template-columns:repeat(2,1fr)}.interactive{grid-template-columns:repeat(2,1fr)}.login-card{padding:20px}.login-card .brandbig{font-size:28px}}
+</style>
+<style>
+/* V2 visual overhaul: reference-inspired layout and offline-safe tile visuals */
+:root{--navy:#03172b;--panel:#082743;--panel2:#0b3152;--cyan:#28d9f5;--line:#317ea5}
+body{background:radial-gradient(ellipse at 80% 15%,#0b3e64 0,transparent 34%),linear-gradient(180deg,#041a30,#021326 80%);}
+.main{padding-left:14px;padding-right:14px}
+.topbar{height:76px;border:1px solid #1f658b;border-radius:0 0 18px 18px;padding:0 10px;background:linear-gradient(90deg,#03172b,#082b49);}
+.top-actions .pillbtn{border-radius:50px;border:1px solid #3a83a9;min-height:42px}
+.hero{min-height:360px;margin-top:16px;border-radius:24px;border:1px solid #3e9dc4;background:linear-gradient(90deg,#052541ed 0%,#063452d9 55%,#062d4a70 100%),url('https://images.unsplash.com/photo-1581093458791-9d15482442f8?auto=format&fit=crop&w=1600&q=85') center/cover;box-shadow:0 10px 35px #00101f88}
+.hero-content{max-width:700px}.hero-logo{font-size:34px;text-shadow:0 2px 10px #001}.hero h2{font-size:28px}.hero p{font-size:17px;line-height:1.9}.hero .tagline{color:#58e4fb}
+.quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.quick-card{min-height:105px;border-radius:17px;background:linear-gradient(145deg,#0b3556,#061f39);border:1px solid #397fa7;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.quick-card:hover{border-color:#31d5f2;box-shadow:0 0 18px #13bce633;transform:translateY(-2px)}
+.quick-card .qico{font-size:29px}.quick-card p{font-size:12px;line-height:1.45}
+.section{background:linear-gradient(150deg,#0a2f4e,#061e36);border:1px solid #347fa7;border-radius:20px;padding:16px;margin-bottom:14px}
+.section-head{align-items:center}.section-head h3{font-size:20px}
+.specialties{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.spec{border-radius:16px;background:#092c49;border:1px solid #347da5;box-shadow:0 2px 9px #00162955;overflow:hidden}
+.specialties .spec .img{height:132px;position:relative;background-color:#0c3455;background-size:cover;background-position:center}
+.specialty-image:before{content:attr(data-icon);position:absolute;inset:0;display:grid;place-items:center;font-size:56px;background:radial-gradient(circle at 50% 45%,#17618a 0%,#0a3151 55%,#06223c 100%);text-shadow:0 5px 22px #001;opacity:.96}
+.specialty-image:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#031c35aa,transparent 55%)}
+.specialties .spec label{min-height:48px;font-size:12px;padding:9px 4px;display:grid;place-items:center;background:linear-gradient(180deg,#092b48,#06223b)}
+.library{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.library .spec .img{height:100px}.library .spec label{font-size:11px;min-height:42px}
+.interactive{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.interactive .spec .img{height:125px}
+.page-title{margin:18px 0}.module-card{border-radius:17px;background:linear-gradient(150deg,#0d3557,#06233d);border:1px solid #367fa8}
+@media(max-width:800px){
+ .main{padding:0 10px 25px}.topbar{height:72px;gap:5px;padding:0 5px}.top-actions{gap:5px}.top-actions .pillbtn{padding:8px 9px;font-size:12px}.search input{font-size:12px}
+ .hero{min-height:370px;padding:24px 18px;background-position:center}.hero-logo{font-size:25px}.hero h2{font-size:23px}.hero p{font-size:15px}.hero .tagline{font-size:12px;letter-spacing:1px}.actions{align-items:flex-start;flex-direction:column}.actions button{width:auto;max-width:100%;font-size:15px}
+ .quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.quick-card{min-height:105px;padding:9px 4px}.quick-card .qico{font-size:27px}.quick-card p{font-size:11px}
+ .content-grid{grid-template-columns:1fr}.progress{display:none}.section{padding:12px}.section-head h3{font-size:17px}
+ .specialties{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.specialties .spec .img{height:122px}.specialties .spec label{font-size:11px;min-height:47px}
+ .library{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.library .spec .img{height:90px}.library .spec label{font-size:10px;min-height:42px}
+ .interactive{grid-template-columns:repeat(2,minmax(0,1fr))}.interactive .spec .img{height:112px}
+}
+@media(max-width:480px){.hero{min-height:350px}.hero-logo{font-size:22px}.hero h2{font-size:21px}.quick{grid-template-columns:repeat(4,minmax(0,1fr))}.quick-card{min-height:98px}.specialties{grid-template-columns:repeat(3,minmax(0,1fr))}.specialties .spec .img{height:118px}.specialties .spec label{font-size:10.5px;min-height:45px}.library{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<script>
+// Force a fresh visual version label and prevent old session from hiding login unexpectedly
+</script>
+
+</head>
+<body>
+<div class="login" id="loginScreen">
+  <div class="login-card">
+    <div class="brandbig">🧬 MEDLAB <span>ACADEMY</span></div>
+    <h2>الأكاديمية الطبية المختبرية</h2>
+    <p>Medical Laboratory Learning Platform</p>
+    <h3>تسجيل الدخول</h3>
+    <p>ادخل بيانات حسابك للوصول إلى المنصة</p>
+    <input id="studentName" placeholder="اسم الطالب" value="ياسين عبدالكريم">
+    <input id="password" type="password" placeholder="رمز الدخول (كلمة المرور)" value="1234">
+    <button class="primary" onclick="login()">دخول إلى المنصة ←</button>
+    <div class="login-features">
+      <div><span>🏅</span>شهادات معتمدة</div><div><span>🧪</span>مختبر افتراضي</div><div><span>📚</span>محتوى علمي</div><div><span>🧊</span>مجسمات 3D</div><div><span>▶️</span>دروس تفاعلية</div>
+    </div>
+  </div>
+</div>
+<div class="app" id="app" style="display:none">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brandicon">🧬</div><div><h1>MEDLAB <span>ACADEMY</span></h1><small>الأكاديمية الطبية المختبرية</small></div></div>
+  <nav class="nav">
+    <button class="active" data-page="home"><span class="ico">⌂</span> الصفحة الرئيسية</button>
+    <button data-page="learning"><span class="ico">🎓</span> المسار التعليمي</button>
+    <button data-page="specialties"><span class="ico">🧫</span> التخصصات المختبرية</button>
+    <button data-page="lessons"><span class="ico">▶</span> الدروس والمحاضرات</button>
+    <button data-page="virtual"><span class="ico">⚗️</span> المختبر الافتراضي</button>
+    <button data-page="microscope"><span class="ico">🔬</span> المجهر الافتراضي</button>
+    <button data-page="devices"><span class="ico">🖥</span> محاكاة الأجهزة</button>
+    <button data-page="cases"><span class="ico">🩺</span> الحالات السريرية</button>
+    <button data-page="exams"><span class="ico">📋</span> الاختبارات والتقييم</button>
+    <button data-page="certificates"><span class="ico">🏅</span> الشهادات والإنجازات</button>
+    <button data-page="library"><span class="ico">📖</span> المكتبات العلمية</button>
+    <button data-page="favorites"><span class="ico">☆</span> المفضلة</button>
+    <button data-page="notes"><span class="ico">📝</span> الملاحظات</button>
+    <button data-page="settings"><span class="ico">⚙️</span> الإعدادات</button>
+  </nav>
+</aside>
+<main class="main">
+<header class="topbar"><button class="hamb" onclick="toggleSidebar()">☰</button><div class="search"><span>🔎</span><input id="searchInput" placeholder="ابحث عن درس، تحليل، مرض، جهاز..." oninput="searchContent(this.value)"></div><div class="top-actions"><button class="pillbtn" onclick="toggleLanguage()">العربية 🌐</button><button class="pillbtn" onclick="toggleTheme()" title="تبديل الإضاءة">☾</button><button class="pillbtn" onclick="showToast('لا توجد إشعارات جديدة')">🔔</button><div class="avatar">ي</div><div class="student"><b id="studentDisplay">ياسين عبدالكريم</b><br>طالب ماجستير</div></div></header>
+<section class="page active" id="home">
+  <div class="hero"><div class="hero-content"><div class="hero-logo">🧬 MEDLAB <span>ACADEMY</span></div><h2>الأكاديمية الطبية المختبرية</h2><p>منصة تعليمية وتدريبية تفاعلية متكاملة في علوم المختبرات الطبية</p><div class="tagline">LEARN • EXPLORE • SIMULATE • DIAGNOSE</div><div class="actions"><button class="primary" onclick="navigate('learning')">ابدأ رحلتك التعليمية 🚀</button><button class="secondary" onclick="navigate('virtual')">دخول المختبر الافتراضي ⚗️</button></div></div></div>
+  <div class="quick">
+    <div class="quick-card" onclick="navigate('certificates')"><div class="qico">🏅</div><p>الشهادات</p></div><div class="quick-card" onclick="navigate('exams')"><div class="qico">📋</div><p>الاختبارات</p></div><div class="quick-card" onclick="navigate('microscope')"><div class="qico">🔬</div><p>المجهر الافتراضي</p></div><div class="quick-card" onclick="navigate('devices')"><div class="qico">🖥</div><p>محاكاة الأجهزة</p></div><div class="quick-card" onclick="navigate('virtual')"><div class="qico">⚗️</div><p>تدريب عملي</p></div><div class="quick-card" onclick="navigate('learning')"><div class="qico">🎓</div><p>تعلم نظري</p></div><div class="quick-card" onclick="navigate('lessons')"><div class="qico">📖</div><p>دروس تفاعلية</p></div>
+  </div>
+  <div class="content-grid"><div>
+    <div class="section"><div class="section-head"><h3>🧪 التخصصات الطبية المختبرية</h3><small onclick="navigate('specialties')" style="cursor:pointer">عرض الكل ←</small></div><div class="specialties" id="specGrid"></div></div>
+    <div class="section"><div class="section-head"><h3>📚 المكتبات العلمية</h3></div><div class="library">
+      <div class="spec" onclick="openModule('مكتبة التحاليل','قاعدة معلومات شاملة عن التحاليل الطبية، المبدأ، العينة، القيم المرجعية والتفسير.')"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=400&q=80')"></div><label>مكتبة التحاليل</label></div>
+      <div class="spec" onclick="openModule('مكتبة الأمراض','معلومات عن الأمراض، العلامات، التشخيص المختبري ومؤشرات المرض.')"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=400&q=80')"></div><label>مكتبة الأمراض</label></div>
+      <div class="spec" onclick="navigate('microscope')"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1576086217361-3e9c7f7e7e8?auto=format&fit=crop&w=400&q=80')"></div><label>المجهر والصور</label></div>
+      <div class="spec" onclick="navigate('devices')"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1581093458791-9d15482442f8?auto=format&fit=crop&w=400&q=80')"></div><label>مكتبة الأجهزة</label></div>
+      <div class="spec" onclick="navigate('cases')"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=400&q=80')"></div><label>الحالات السريرية</label></div>
+      <div class="spec" onclick="openModule('المصطلحات الطبية','قاموس للمصطلحات الطبية والمختبرية مع إمكانية البحث والتصفية.')"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=400&q=80')"></div><label>المصطلحات الطبية</label></div>
+    </div></div>
+    <div class="section"><div class="section-head"><h3>💻 التعلم التفاعلي</h3></div><div class="interactive">
+      <div class="spec" onclick="navigate('exams')"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=500&q=80')"></div><label>الاختبارات والشهادات</label></div>
+      <div class="spec" onclick="navigate('microscope')"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=500&q=80')"></div><label>المجهر الافتراضي</label></div>
+      <div class="spec" onclick="navigate('devices')"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1581093458791-9d15482442f8?auto=format&fit=crop&w=500&q=80')"></div><label>محاكاة الأجهزة</label></div>
+      <div class="spec" onclick="navigate('cases')"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=500&q=80')"></div><label>الحالات السريرية</label></div>
+      <div class="spec" onclick="navigate('virtual')"><div class="img" style="background-image:url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=500&q=80')"></div><label>المختبر الافتراضي</label></div>
+    </div></div>
+  </div><aside class="progress"><div><div class="ring"><strong>78%</strong></div><p>نسبة الإنجاز</p></div><div><div class="progress-stat">📚 الدروس المكتملة <b>124</b></div><div class="progress-stat">☑ الاختبارات <b>18</b></div><div class="progress-stat">⚗ المحاكاة العملية <b>27</b></div><div class="progress-stat">⭐ النقاط <b>3,450 XP</b></div><div class="progress-stat">🏅 المستوى الحالي<br><b>مستوى متقدم</b></div></div></aside></div>
+</section>
+<section class="page" id="learning"><div class="page-title"><h2>🎓 المسار التعليمي</h2><button class="back" onclick="navigate('home')">العودة للرئيسية</button></div><div class="section"><h3>مسارات مقترحة للتعلم</h3><div class="cards" id="learningCards"></div></div></section>
+<section class="page" id="specialties"><div class="page-title"><h2>🧫 التخصصات المختبرية</h2><button class="back" onclick="navigate('home')">العودة للرئيسية</button></div><div class="section"><div class="specialties" id="allSpecGrid"></div></div></section>
+<section class="page" id="lessons"><div class="page-title"><h2>▶ الدروس والمحاضرات</h2><button class="back" onclick="navigate('home')">العودة للرئيسية</button></div><div class="section"><div class="cards" id="lessonCards"></div></div></section>
+<section class="page" id="virtual"><div class="page-title"><h2>⚗️ المختبر الافتراضي</h2><button class="back" onclick="navigate('home')">العودة للرئيسية</button></div><div class="section"><h3>اختر تجربة تدريبية</h3><div class="cards" id="virtualCards"></div></div></section>
+<section class="page" id="microscope"><div class="page-title"><h2>🔬 المجهر الافتراضي</h2><button class="back" onclick="navigate('home')">العودة للرئيسية</button></div><div class="section"><h3>استكشاف الشرائح</h3><div class="cards" id="microCards"></div></div></section>
+<section class="page" id="devices"><div class="page-title"><h2>🖥 محاكاة الأجهزة</h2><button class="back" onclick="navigate('home')">العودة للرئيسية</button></div><div class="section"><div class="cards" id="deviceCards"></div></div></section>
+<section class="page" id="cases"><div class="page-title"><h2>🩺 الحالات السريرية</h2><button class="back" onclick="navigate('home')">العودة للرئيسية</button></div><div class="section"><div class="cards" id="caseCards"></div></div></section>
+<section class="page" id="exams"><div class="page-title"><h2>📋 الاختبارات والتقييم</h2><button class="back" onclick="navigate('home')">العودة للرئيسية</button></div><div class="section"><div class="cards" id="examCards"></div></div></section>
+<section class="page" id="certificates"><div class="page-title"><h2>🏅 الشهادات والإنجازات</h2><button class="back" onclick="navigate('home')">العودة للرئيسية</button></div><div class="section"><div class="cards" id="certificateCards"></div></div></section>
+<section class="page" id="library"><div class="page-title"><h2>📖 المكتبات العلمية</h2><button class="back" onclick="navigate('home')">العودة للرئيسية</button></div><div class="section"><div class="cards" id="libraryCards"></div></div></section>
+<section class="page" id="favorites"><div class="page-title"><h2>☆ المفضلة</h2><button class="back" onclick="navigate('home')">العودة للرئيسية</button></div><div class="section" id="favoritesContent"><p>لا توجد عناصر محفوظة بعد. اضغط على ⭐ داخل أي قسم لإضافته للمفضلة.</p></div></section>
+<section class="page" id="notes"><div class="page-title"><h2>📝 ملاحظاتي</h2><button class="back" onclick="navigate('home')">العودة للرئيسية</button></div><div class="section"><textarea id="notesText" placeholder="اكتب ملاحظاتك هنا..." style="width:100%;min-height:220px;background:#06233d;color:white;border:1px solid #4a94ba;border-radius:12px;padding:14px"></textarea><button class="primary" onclick="saveNotes()">حفظ الملاحظات</button></div></section>
+<section class="page" id="settings"><div class="page-title"><h2>⚙️ الإعدادات</h2><button class="back" onclick="navigate('home')">العودة للرئيسية</button></div><div class="section"><div class="cards"><div class="module-card" onclick="toggleLanguage()"><div class="big">🌐</div><h3>اللغة</h3><p>تبديل العربية / English</p></div><div class="module-card" onclick="toggleTheme()"><div class="big">🌙</div><h3>المظهر</h3><p>تبديل الوضع اللوني</p></div><div class="module-card" onclick="logout()"><div class="big">🚪</div><h3>تسجيل الخروج</h3><p>إنهاء جلسة المستخدم</p></div></div></div></section>
+</main></div>
+<div class="modal-backdrop" id="modal"><div class="modal"><button class="close" onclick="closeModal()">×</button><h2 id="modalTitle">عنوان</h2><div class="modal-body" id="modalBody"></div><button class="primary" style="margin-top:15px" onclick="closeModal()">إغلاق</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const specialties=[
+['Hematology','🩸','https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=400&q=80','علم الدم'],
+['Clinical Chemistry','🧪','https://images.unsplash.com/photo-1581093458791-9d15482442f8?auto=format&fit=crop&w=400&q=80','الكيمياء السريرية'],
+['Microbiology','🦠','https://images.unsplash.com/photo-1576086217361-3e9c7f7e7e8?auto=format&fit=crop&w=400&q=80','الأحياء المجهرية'],
+['Immunology','🧬','https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=400&q=80','المناعة'],
+['Molecular Biology','🧬','https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=400&q=80','الأحياء الجزيئية'],
+['Clinical Microscopy','🔬','https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=400&q=80','الفحص المجهري'],
+['Blood Bank','🩸','https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=400&q=80','مصرف الدم'],
+['Histopathology','🧫','https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=400&q=80','الأنسجة المرضية'],
+['Parasitology','🪱','https://images.unsplash.com/photo-1576086217361-3e9c7f7e7e8?auto=format&fit=crop&w=400&q=80','الطفيليات'],
+['Coagulation','🩸','https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=400&q=80','التخثر'],
+['Virology','🦠','https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=400&q=80','الفيروسات'],
+['Bacteriology','🧫','https://images.unsplash.com/photo-1576086217361-3e9c7f7e7e8?auto=format&fit=crop&w=400&q=80','البكتيريا'],
+['Genetics','🧬','https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=400&q=80','الوراثة'],
+['Mycology','🍄','https://images.unsplash.com/photo-1576086217361-3e9c7f7e7e8?auto=format&fit=crop&w=400&q=80','الفطريات'],
+['Quality Control','📊','https://images.unsplash.com/photo-1581093458791-9d15482442f8?auto=format&fit=crop&w=400&q=80','ضبط الجودة'],
+['Lab Management','🏥','https://images.unsplash.com/photo-1581093458791-9d15482442f8?auto=format&fit=crop&w=400&q=80','إدارة المختبر']
+];
+function card(title,icon,desc,action){return `<div class="module-card" onclick="${action||`openModule('${title}','${desc}')`}"><div class="big">${icon}</div><h3>${title}</h3><p>${desc}</p></div>`}
+function renderSpecs(){let markup=specialties.map(s=>`<div class="spec" onclick="openSpecialty('${s[0]}','${s[3]}')"><div class="img specialty-image" data-icon="${s[1]}" style="background-image:url('${s[2]}')"></div><label>${s[0]}</label></div>`).join('');document.getElementById('specGrid').innerHTML=markup;document.getElementById('allSpecGrid').innerHTML=markup}
+function fill(id,items){document.getElementById(id).innerHTML=items.map(x=>card(...x)).join('')}
+function login(){let name=document.getElementById('studentName').value.trim()||'طالب';if(!document.getElementById('password').value){showToast('أدخل رمز الدخول');return}document.getElementById('studentDisplay').textContent=name;document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='flex';localStorage.setItem('medlabLogged','1');localStorage.setItem('medlabName',name);showToast('مرحباً '+name)}
+function logout(){document.getElementById('app').style.display='none';document.getElementById('loginScreen').style.display='flex';localStorage.removeItem('medlabLogged')}
+function navigate(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let p=document.getElementById(id);if(p)p.classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+function openModule(title,desc){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=`<p>${desc}</p><p>سيتم تطوير محتوى هذا القسم وإضافة الدروس والمواد التفاعلية تدريجياً ضمن الأكاديمية.</p><button class="secondary" onclick="addFavorite('${title}')">⭐ أضف للمفضلة</button>`;document.getElementById('modal').classList.add('show')}
+function openSpecialty(en,ar){openModule(en,`قسم ${ar} (${en}) — يتضمن المنهج، الدروس، الصور التعليمية، الحالات، الاختبارات، التدريب العملي ومحاكاة إجراءات المختبر.`)}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function showToast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+function toggleLanguage(){let isEnglish=document.documentElement.lang==='ar';document.documentElement.lang=isEnglish?'en':'ar';document.documentElement.dir=isEnglish?'ltr':'rtl';showToast(isEnglish?'English mode preview enabled':'تم تفعيل العربية')}
+function toggleTheme(){document.body.classList.toggle('light');if(document.body.classList.contains('light')){document.body.style.background='#e8f4fc';document.body.style.color='#072542';showToast('تم تغيير المظهر')}else{document.body.style.background='';document.body.style.color='';showToast('الوضع الداكن')}}
+function searchContent(q){if(!q.trim())return;let all=specialties.filter(s=>s[0].toLowerCase().includes(q.toLowerCase())||s[3].includes(q));if(all.length){document.getElementById('searchInput').blur();navigate('specialties');showToast(`وجدنا ${all.length} تخصص/تخصصات مطابقة`)}else if(q.length>2){showToast('لا توجد نتائج ضمن التخصصات الحالية')}}
+function addFavorite(title){let fav=JSON.parse(localStorage.getItem('medlabFav')||'[]');if(!fav.includes(title))fav.push(title);localStorage.setItem('medlabFav',JSON.stringify(fav));showToast('تمت الإضافة إلى المفضلة ⭐');renderFav()}
+function renderFav(){let fav=JSON.parse(localStorage.getItem('medlabFav')||'[]');document.getElementById('favoritesContent').innerHTML=fav.length?fav.map(x=>`<div class="module-card"><h3>⭐ ${x}</h3><button class="secondary" onclick="removeFav('${x}')">إزالة</button></div>`).join(''):'<p>لا توجد عناصر محفوظة بعد.</p>'}
+function removeFav(x){let fav=JSON.parse(localStorage.getItem('medlabFav')||'[]').filter(a=>a!==x);localStorage.setItem('medlabFav',JSON.stringify(fav));renderFav()}
+function saveNotes(){localStorage.setItem('medlabNotes',document.getElementById('notesText').value);showToast('تم حفظ الملاحظات على هذا الجهاز')}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+renderSpecs();
+fill('learningCards',[['Hematology','🩸','مسار علم الدم: من الأساسيات إلى التشخيص','openSpecialty("Hematology","علم الدم")'],['Clinical Chemistry','🧪','مسار الكيمياء السريرية والتحاليل','openSpecialty("Clinical Chemistry","الكيمياء السريرية")'],['Microbiology','🦠','مسار الأحياء المجهرية','openSpecialty("Microbiology","الأحياء المجهرية")'],['Immunology','🧬','مسار المناعة','openSpecialty("Immunology","المناعة")']]);
+fill('lessonCards',[['دروس أساسيات المختبر','📖','مبادئ السلامة والعينات والأجهزة'],['محاضرات علم الدم','🩸','Morphology وCBC وBlood film'],['محاضرات الكيمياء','🧪','Clinical chemistry وطرق القياس'],['دروس الأحياء المجهرية','🦠','Culture وidentification']]);
+fill('virtualCards',[['سحب الدم','💉','تدريب محاكاة خطوات سحب الدم'],['تحضير العينة','🧪','استلام العينة ومعالجتها'],['ELISA','🧬','محاكاة خطوات ELISA'],['Urinalysis','🔬','فحص البول وتحليل النتائج'],['CBC','🩸','مراحل تشغيل وفهم CBC']]);
+fill('microCards',[['RBC Morphology','🩸','استكشاف أشكال كريات الدم الحمراء'],['WBC Morphology','🔬','تمييز خلايا الدم البيضاء'],['Urine Sediment','💧','استكشاف رواسب البول'],['Parasites','🪱','صور ومقارنة الطفيليات']]);
+fill('deviceCards',[['Hematology Analyzer','🩸','محاكاة شاشة جهاز CBC'],['Chemistry Analyzer','🧪','محاكاة جهاز الكيمياء'],['ELISA Reader','🧬','محاكاة قارئ ELISA'],['Centrifuge','⚙️','التعرف على إعدادات الطرد المركزي']]);
+fill('caseCards',[['Anemia Case','🩸','حالة سريرية تفاعلية عن فقر الدم'],['Renal Case','🫘','حالة وظائف الكلى'],['Diabetes Case','🧪','حالة السكري'],['Infection Case','🦠','حالة عدوى وتفسير النتائج']]);
+fill('examCards',[['اختبار علم الدم','🩸','اختبار تجريبي مع تصحيح'],['اختبار الكيمياء','🧪','اختبار تفاعلي'],['اختبار الأحياء المجهرية','🦠','أسئلة اختيار متعدد'],['اختبار شامل','📋','اختبار شامل للتخصصات']]);
+fill('certificateCards',[['شهاداتي','🏅','عرض الشهادات المكتسبة'],['إنجازاتي','⭐','عرض تقدمك والإنجازات'],['سجل التعلم','📚','الدروس والاختبارات المكتملة']]);
+fill('libraryCards',[['مكتبة التحاليل','🧪','المبدأ والعينة والقيم المرجعية والتفسير'],['مكتبة الأمراض','🩺','أمراض ومعلومات تشخيصية'],['مكتبة الصور','🔬','صور مجهرية ومورفولوجيا'],['مكتبة الأجهزة','🖥','أجهزة المختبر ومبادئ التشغيل'],['الحالات السريرية','🩺','حالات تدريبية'],['المصطلحات الطبية','📖','قاموس طبي ومختبري']]);
+renderFav();document.getElementById('notesText').value=localStorage.getItem('medlabNotes')||'';
+if(localStorage.getItem('medlabLogged')){document.getElementById('loginScreen').style.display='none';document.getElementById('app').style.display='flex';document.getElementById('studentDisplay').textContent=localStorage.getItem('medlabName')||'طالب'}
+</script>
+</body>
+</html>
