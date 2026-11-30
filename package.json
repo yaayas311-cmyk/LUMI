@@ -1,0 +1,81 @@
+
+{
+  "name": "medical-learning-hub",
+  "version": "1.0.0",
+  "description": "Medical Learning Hub - منصة تعليمية طبية تفاعلية",
+  "author": "Medical Learning Hub",
+  "private": true,
+  "main": "desktop/main.js",
+
+  "scripts": {
+    "dev": "vite --root www",
+    "build": "vite build --root www",
+    "preview": "vite preview --root www",
+
+    "android:init": "cap add android",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android",
+
+    "desktop": "electron .",
+    "desktop:dev": "electron .",
+
+    "build:windows": "electron-builder --win",
+    "build:linux": "electron-builder --linux",
+    "build:mac": "electron-builder --mac",
+
+    "build:all": "npm run build && npm run android:sync"
+  },
+
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0"
+  },
+
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "electron": "^34.0.0",
+    "electron-builder": "^26.0.0"
+  },
+
+  "build": {
+    "appId": "com.medicallearninghub.app",
+    "productName": "Medical Learning Hub",
+
+    "directories": {
+      "output": "release"
+    },
+
+    "files": [
+      "desktop/**/*",
+      "www/**/*",
+      "package.json"
+    ],
+
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "www/assets/logos/app-icon.ico"
+    },
+
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    },
+
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    }
+  }
+}
