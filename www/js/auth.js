@@ -1,9 +1,9 @@
 
 /* =========================================================
-   MEDICAL LEARNING PLATFORM
-   Authentication & Student Session Manager
+   MEDICAL LEARNING HUB
+   AUTHENTICATION & STUDENT SESSION
    File: www/js/auth.js
-========================================================= */
+   ========================================================= */
 
 (function () {
   "use strict";
@@ -12,57 +12,63 @@
 
   let currentStudent = null;
 
-  /* ===============================
-     DOM HELPERS
-  =============================== */
+  /* =======================================================
+     HELPERS
+  ======================================================= */
 
   function getElement(id) {
     return document.getElementById(id);
   }
 
   function showMessage(message, type = "error") {
-    if (window.MEDApp && typeof window.MEDApp.showToast === "function") {
+    if (
+      window.MEDApp &&
+      typeof window.MEDApp.showToast === "function"
+    ) {
       window.MEDApp.showToast(message, type);
-      return;
-    }
-
-    alert(message);
-  }
-
-  function showLoginPage() {
-    const loginPage = getElement("login-page");
-    const mainApp = getElement("main-app");
-
-    if (loginPage) {
-      loginPage.style.display = "flex";
-    }
-
-    if (mainApp) {
-      mainApp.style.display = "none";
+    } else {
+      alert(message);
     }
   }
 
-  function showMainApp() {
-    const loginPage = getElement("login-page");
-    const mainApp = getElement("main-app");
-
-    if (loginPage) {
-      loginPage.style.display = "none";
+  function getSavedStudent() {
+    if (
+      STORAGE &&
+      typeof STORAGE.getStudent === "function"
+    ) {
+      return STORAGE.getStudent();
     }
 
-    if (mainApp) {
-      mainApp.style.display = "flex";
-    }
+    return null;
   }
 
-  /* ===============================
-     STUDENT INFORMATION
-  =============================== */
+  function generateStudentID() {
+    if (
+      STORAGE &&
+      typeof STORAGE.createID === "function"
+    ) {
+      return STORAGE.createID("student");
+    }
+
+    return "student_" + Date.now();
+  }
+
+  function safeName(name) {
+    return String(name || "").trim();
+  }
+
+  function safeCode(code) {
+    return String(code || "").trim();
+  }
+
+  /* =======================================================
+     STUDENT UI
+  ======================================================= */
 
   function getInitials(name) {
     if (!name) return "ST";
 
-    const words = name.trim().split(/\s+/);
+    const words = String(name).trim().split(/\s+/);
 
     if (words.length === 1) {
       return words[0].substring(0, 2).toUpperCase();
@@ -77,210 +83,241 @@
   function updateStudentUI(student) {
     if (!student) return;
 
-    const studentName = student.name || "Student";
-    const initials = getInitials(studentName);
+    const name = student.name || "Student";
+    const initials = getInitials(name);
 
-    const avatar = getElement("student-avatar");
-    const topbarAvatar = getElement("topbar-avatar");
-    const studentNameElement = getElement("student-display-name");
-    const welcomeElement = getElement("welcome-student-name");
+    const elements = [
+      "student-avatar",
+      "topbar-avatar",
+      "user-avatar"
+    ];
 
-    if (avatar) {
-      avatar.textContent = initials;
-    }
+    elements.forEach(id => {
+      const element = getElement(id);
 
-    if (topbarAvatar) {
-      topbarAvatar.textContent = initials;
-    }
-
-    if (studentNameElement) {
-      studentNameElement.textContent = studentName;
-    }
-
-    if (welcomeElement) {
-      welcomeElement.textContent = studentName;
-    }
-
-    document.querySelectorAll("[data-student-name]").forEach(element => {
-      element.textContent = studentName;
+      if (element) {
+        element.textContent = initials;
+      }
     });
 
-    document.querySelectorAll("[data-student-avatar]").forEach(element => {
-      element.textContent = initials;
+    const nameElements = [
+      "student-display-name",
+      "welcome-student-name",
+      "sidebar-student-name",
+      "student-name-display",
+      "user-name"
+    ];
+
+    nameElements.forEach(id => {
+      const element = getElement(id);
+
+      if (element) {
+        element.textContent = name;
+      }
     });
+
+    document
+      .querySelectorAll("[data-student-name]")
+      .forEach(element => {
+        element.textContent = name;
+      });
+
+    document
+      .querySelectorAll("[data-student-avatar]")
+      .forEach(element => {
+        element.textContent = initials;
+      });
   }
 
-  /* ===============================
+  /* =======================================================
      LOGIN
-  =============================== */
+  ======================================================= */
 
   function login(name, code) {
-    name = String(name || "").trim();
-    code = String(code || "").trim();
+    name = safeName(name);
+    code = safeCode(code);
 
     if (!name) {
-      showMessage("يرجى إدخال اسم الطالب");
+      showMessage("يرجى إدخال اسم الطالب", "error");
       return false;
     }
 
     if (!code) {
-      showMessage("يرجى إدخال رمز الدخول");
+      showMessage("يرجى إدخال رمز الدخول", "error");
       return false;
     }
+
+    if (
+      !STORAGE ||
+      typeof STORAGE.saveStudent !== "function"
+    ) {
+      console.error("MEDStorage.saveStudent is unavailable");
+
+      showMessage(
+        "حدث خطأ في نظام حفظ بيانات الطالب",
+        "error"
+      );
+
+      return false;
+    }
+
+    const now = new Date().toISOString();
+
+    const previousStudent = getSavedStudent();
 
     const student = {
-      id: STORAGE.createID("student"),
+      id: previousStudent?.id || generateStudentID(),
       name: name,
       code: code,
-      loginDate: new Date().toISOString(),
-      lastLogin: new Date().toISOString()
+      loginDate: previousStudent?.loginDate || now,
+      lastLogin: now
     };
 
-    STORAGE.saveStudent(student);
+    try {
+      STORAGE.saveStudent(student);
 
-    currentStudent = student;
+      const savedStudent = getSavedStudent();
 
-    showMainApp();
-    updateStudentUI(student);
+      currentStudent = savedStudent || student;
 
-    document.dispatchEvent(
-      new CustomEvent("studentLoggedIn", {
-        detail: student
-      })
-    );
+      updateStudentUI(currentStudent);
 
-    return true;
-  }
+      document.dispatchEvent(
+        new CustomEvent("studentLoggedIn", {
+          detail: currentStudent
+        })
+      );
 
-  /* ===============================
-     SESSION RESTORE
-  =============================== */
+      return true;
 
-  function restoreSession() {
-    const savedStudent = STORAGE.getStudent();
+    } catch (error) {
+      console.error("Student login error:", error);
 
-    if (!savedStudent) {
-      currentStudent = null;
-      showLoginPage();
+      showMessage(
+        "تعذر حفظ بيانات تسجيل الدخول",
+        "error"
+      );
+
       return false;
     }
-
-    currentStudent = savedStudent;
-
-    showMainApp();
-    updateStudentUI(savedStudent);
-
-    document.dispatchEvent(
-      new CustomEvent("studentSessionRestored", {
-        detail: savedStudent
-      })
-    );
-
-    return true;
   }
 
-  /* ===============================
+  /* =======================================================
+     SESSION RESTORE
+  ======================================================= */
+
+  function restoreSession() {
+    try {
+      const student = getSavedStudent();
+
+      if (!student) {
+        currentStudent = null;
+        return false;
+      }
+
+      currentStudent = student;
+
+      updateStudentUI(student);
+
+      document.dispatchEvent(
+        new CustomEvent("studentSessionRestored", {
+          detail: student
+        })
+      );
+
+      return true;
+
+    } catch (error) {
+      console.error("Session restore error:", error);
+
+      currentStudent = null;
+
+      return false;
+    }
+  }
+
+  /* =======================================================
      LOGOUT
-  =============================== */
+  ======================================================= */
 
   function logout() {
-    currentStudent = null;
+    try {
+      currentStudent = null;
 
-    STORAGE.deleteStudent();
+      if (
+        STORAGE &&
+        typeof STORAGE.deleteStudent === "function"
+      ) {
+        STORAGE.deleteStudent();
+      }
 
-    showLoginPage();
+      const nameInput = getElement("student-name");
+      const codeInput = getElement("student-code");
 
-    const nameInput = getElement("student-name");
-    const codeInput = getElement("student-code");
+      if (nameInput) {
+        nameInput.value = "";
+      }
 
-    if (nameInput) {
-      nameInput.value = "";
+      if (codeInput) {
+        codeInput.value = "";
+      }
+
+      document.dispatchEvent(
+        new CustomEvent("studentLoggedOut")
+      );
+
+      return true;
+
+    } catch (error) {
+      console.error("Logout error:", error);
+
+      showMessage(
+        "حدث خطأ أثناء تسجيل الخروج",
+        "error"
+      );
+
+      return false;
     }
-
-    if (codeInput) {
-      codeInput.value = "";
-    }
-
-    document.dispatchEvent(
-      new CustomEvent("studentLoggedOut")
-    );
-
-    return true;
   }
 
-  /* ===============================
+  /* =======================================================
      CURRENT STUDENT
-  =============================== */
+  ======================================================= */
 
   function getCurrentStudent() {
     if (currentStudent) {
       return currentStudent;
     }
 
-    return STORAGE.getStudent();
+    const savedStudent = getSavedStudent();
+
+    if (savedStudent) {
+      currentStudent = savedStudent;
+    }
+
+    return currentStudent;
   }
 
   function isLoggedIn() {
-    return !!getCurrentStudent();
+    const student = getCurrentStudent();
+
+    return !!(
+      student &&
+      (student.name || student.fullName)
+    );
   }
 
-  /* ===============================
-     LOGIN FORM
-  =============================== */
-
-  function setupLoginForm() {
-    const loginForm = getElement("login-form");
-
-    if (!loginForm) return;
-
-    loginForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-
-      const nameInput = getElement("student-name");
-      const codeInput = getElement("student-code");
-
-      const name = nameInput ? nameInput.value : "";
-      const code = codeInput ? codeInput.value : "";
-
-      login(name, code);
-    });
-  }
-
-  /* ===============================
-     LOGOUT BUTTON
-  =============================== */
-
-  function setupLogoutButton() {
-    document.addEventListener("click", function (event) {
-      const logoutButton = event.target.closest(
-        "[data-action='logout'], #logout-button"
-      );
-
-      if (!logoutButton) return;
-
-      event.preventDefault();
-
-      const confirmed = confirm("هل تريد تسجيل الخروج؟");
-
-      if (confirmed) {
-        logout();
-      }
-    });
-  }
-
-  /* ===============================
+  /* =======================================================
      INITIALIZATION
-  =============================== */
+  ======================================================= */
 
   function initialize() {
-    setupLoginForm();
-    setupLogoutButton();
     restoreSession();
   }
 
-  /* ===============================
+  /* =======================================================
      PUBLIC API
-  =============================== */
+  ======================================================= */
 
   window.MEDAuth = {
     initialize,
