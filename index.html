@@ -1,40 +1,71 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 
 <head>
-    <!-- Basic Information -->
+    <!-- ===============================
+         BASIC META
+    ================================ -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Platform Information -->
-    <title>MEDICAL LEARNING PLATFORM</title>
-    <meta name="description" content="منصة تعليمية طبية تفاعلية لجميع التخصصات الطبية">
+    <title>Medical Learning Hub | المنصة الطبية التعليمية</title>
 
-    <!-- Theme -->
+    <meta name="description"
+          content="Medical Learning Hub - منصة تعليمية طبية تفاعلية لجميع التخصصات الطبية">
+
     <meta name="theme-color" content="#0B1F3A">
 
-    <!-- Fonts -->
+    <meta name="application-name" content="Medical Learning Hub">
+
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style"
+          content="black-translucent">
+
+    <!-- ===============================
+         FONTS
+    ================================ -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/responsive.css">
+    <!-- ===============================
+         CSS FILES
+         Relative paths for GitHub Pages
+    ================================ -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <link rel="stylesheet" href="./css/responsive.css">
+
+    <!-- ===============================
+         FAVICON
+    ================================ -->
+    <link rel="icon"
+          href="./assets/logos/logo.png"
+          type="image/png">
 
 </head>
 
 <body>
 
-    <!-- =========================================
+    <!-- ===============================
          APPLICATION ROOT
-    ========================================== -->
+    ================================ -->
 
     <div id="app">
 
-        <!-- Loading Screen -->
+        <!-- ===============================
+             LOADING SCREEN
+        ================================ -->
+
         <div id="loading-screen" class="loading-screen">
 
             <div class="loading-content">
@@ -43,9 +74,13 @@
                     <span class="logo-icon">✦</span>
                 </div>
 
-                <h1 id="platform-name">MEDICAL LEARNING</h1>
+                <h1 id="platform-name">
+                    MEDICAL LEARNING
+                </h1>
 
-                <p>منصة التعلم الطبي</p>
+                <p>
+                    منصة التعلم الطبي
+                </p>
 
                 <div class="loading-spinner"></div>
 
@@ -58,20 +93,25 @@
         </div>
 
 
-        <!-- =====================================
+        <!-- ===============================
              LOGIN PAGE
-        ====================================== -->
+        ================================ -->
 
-        <section id="login-page" class="page login-page hidden">
+        <section id="login-page"
+                 class="page login-page hidden">
 
             <div class="login-container">
+
+                <!-- Brand -->
 
                 <div class="login-brand">
 
                     <div class="brand-logo">
+
                         <img id="login-logo"
-                             src="assets/logos/logo.png"
+                             src="./assets/logos/logo.png"
                              alt="Platform Logo">
+
                     </div>
 
                     <h1 id="login-platform-name">
@@ -85,11 +125,15 @@
                 </div>
 
 
+                <!-- Login Card -->
+
                 <div class="login-card">
 
                     <div class="login-card-header">
 
-                        <h2>مرحباً بك</h2>
+                        <h2>
+                            مرحباً بك
+                        </h2>
 
                         <p>
                             سجل دخولك للبدء بالتعلم
@@ -99,6 +143,8 @@
 
 
                     <form id="login-form">
+
+                        <!-- Student Name -->
 
                         <div class="form-group">
 
@@ -118,6 +164,8 @@
                         </div>
 
 
+                        <!-- Student Code -->
+
                         <div class="form-group">
 
                             <label for="student-code">
@@ -136,19 +184,27 @@
                         </div>
 
 
+                        <!-- Login Button -->
+
                         <button
                             type="submit"
                             id="login-button"
                             class="btn btn-primary login-button">
 
-                            <span>دخول إلى المنصة</span>
+                            <span>
+                                دخول إلى المنصة
+                            </span>
 
-                            <span class="button-icon">←</span>
+                            <span class="button-icon">
+                                ←
+                            </span>
 
                         </button>
 
                     </form>
 
+
+                    <!-- Login Footer -->
 
                     <div class="login-footer">
 
@@ -161,26 +217,59 @@
                 </div>
 
 
+                <!-- Features -->
+
                 <div class="login-features">
 
                     <div class="login-feature">
-                        <span class="feature-icon">📚</span>
-                        <span>التعلم</span>
+
+                        <span class="feature-icon">
+                            📚
+                        </span>
+
+                        <span>
+                            التعلم
+                        </span>
+
                     </div>
 
-                    <div class="login-feature">
-                        <span class="feature-icon">🧪</span>
-                        <span>المحاكاة</span>
-                    </div>
 
                     <div class="login-feature">
-                        <span class="feature-icon">📝</span>
-                        <span>الاختبارات</span>
+
+                        <span class="feature-icon">
+                            🧪
+                        </span>
+
+                        <span>
+                            المحاكاة
+                        </span>
+
                     </div>
 
+
                     <div class="login-feature">
-                        <span class="feature-icon">🧬</span>
-                        <span>التطبيق العملي</span>
+
+                        <span class="feature-icon">
+                            📝
+                        </span>
+
+                        <span>
+                            الاختبارات
+                        </span>
+
+                    </div>
+
+
+                    <div class="login-feature">
+
+                        <span class="feature-icon">
+                            🧬
+                        </span>
+
+                        <span>
+                            التطبيق العملي
+                        </span>
+
                     </div>
 
                 </div>
@@ -190,22 +279,33 @@
         </section>
 
 
-        <!-- =====================================
+        <!-- ===============================
              MAIN APPLICATION
-        ====================================== -->
+        ================================ -->
 
-        <section id="main-app" class="page main-app hidden">
+        <section id="main-app"
+                 class="page main-app hidden">
 
-            <!-- Sidebar -->
 
-            <aside id="sidebar" class="sidebar">
+            <!-- ===========================
+                 SIDEBAR
+            ============================ -->
+
+            <aside id="sidebar"
+                  class="sidebar">
+
+
+                <!-- Sidebar Brand -->
 
                 <div class="sidebar-brand">
 
                     <div class="sidebar-logo">
-                        <img src="assets/logos/logo.png"
-                             alt="Logo">
+
+                        <img src="./assets/logos/logo.png"
+                             alt="Medical Learning Hub Logo">
+
                     </div>
+
 
                     <div class="sidebar-brand-text">
 
@@ -222,18 +322,25 @@
                 </div>
 
 
-                <!-- Navigation -->
+                <!-- Main Navigation -->
 
-                <nav id="main-navigation" class="main-navigation">
+                <nav id="main-navigation"
+                     class="main-navigation">
+
 
                     <div class="nav-section-title">
                         القائمة الرئيسية
                     </div>
 
+
+                    <!-- Dashboard -->
+
                     <button class="nav-item active"
                             data-page="dashboard">
 
-                        <span class="nav-icon">🏠</span>
+                        <span class="nav-icon">
+                            🏠
+                        </span>
 
                         <span class="nav-label">
                             الرئيسية
@@ -242,10 +349,14 @@
                     </button>
 
 
+                    <!-- Specialties -->
+
                     <button class="nav-item"
                             data-page="specialties">
 
-                        <span class="nav-icon">🎓</span>
+                        <span class="nav-icon">
+                            🎓
+                        </span>
 
                         <span class="nav-label">
                             التخصصات
@@ -254,10 +365,14 @@
                     </button>
 
 
+                    <!-- Learning -->
+
                     <button class="nav-item"
                             data-page="learning">
 
-                        <span class="nav-icon">📚</span>
+                        <span class="nav-icon">
+                            📚
+                        </span>
 
                         <span class="nav-label">
                             التعلم
@@ -266,10 +381,14 @@
                     </button>
 
 
+                    <!-- Practical -->
+
                     <button class="nav-item"
                             data-page="practical">
 
-                        <span class="nav-icon">🧪</span>
+                        <span class="nav-icon">
+                            🧪
+                        </span>
 
                         <span class="nav-label">
                             التدريب العملي
@@ -278,10 +397,14 @@
                     </button>
 
 
+                    <!-- Interactive -->
+
                     <button class="nav-item"
                             data-page="interactive">
 
-                        <span class="nav-icon">🧬</span>
+                        <span class="nav-icon">
+                            🧬
+                        </span>
 
                         <span class="nav-label">
                             التعليم التفاعلي
@@ -290,10 +413,14 @@
                     </button>
 
 
+                    <!-- Exams -->
+
                     <button class="nav-item"
                             data-page="exams">
 
-                        <span class="nav-icon">📝</span>
+                        <span class="nav-icon">
+                            📝
+                        </span>
 
                         <span class="nav-label">
                             الاختبارات
@@ -302,10 +429,14 @@
                     </button>
 
 
+                    <!-- Library -->
+
                     <button class="nav-item"
                             data-page="library">
 
-                        <span class="nav-icon">📖</span>
+                        <span class="nav-icon">
+                            📖
+                        </span>
 
                         <span class="nav-label">
                             المكتبة
@@ -314,10 +445,14 @@
                     </button>
 
 
+                    <!-- Favorites -->
+
                     <button class="nav-item"
                             data-page="favorites">
 
-                        <span class="nav-icon">⭐</span>
+                        <span class="nav-icon">
+                            ⭐
+                        </span>
 
                         <span class="nav-label">
                             المفضلة
@@ -326,10 +461,14 @@
                     </button>
 
 
+                    <!-- Notes -->
+
                     <button class="nav-item"
                             data-page="notes">
 
-                        <span class="nav-icon">🗒️</span>
+                        <span class="nav-icon">
+                            🗒️
+                        </span>
 
                         <span class="nav-label">
                             ملاحظاتي
@@ -338,15 +477,21 @@
                     </button>
 
 
+                    <!-- System -->
+
                     <div class="nav-section-title">
                         النظام
                     </div>
 
 
+                    <!-- Administration -->
+
                     <button class="nav-item"
                             data-page="admin">
 
-                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-icon">
+                            ⚙️
+                        </span>
 
                         <span class="nav-label">
                             إدارة المنصة
@@ -355,16 +500,21 @@
                     </button>
 
 
+                    <!-- Settings -->
+
                     <button class="nav-item"
                             data-page="settings">
 
-                        <span class="nav-icon">🔧</span>
+                        <span class="nav-icon">
+                            🔧
+                        </span>
 
                         <span class="nav-label">
                             الإعدادات
                         </span>
 
                     </button>
+
 
                 </nav>
 
@@ -373,12 +523,16 @@
 
                 <div class="sidebar-footer">
 
+
+                    <!-- Student Information -->
+
                     <div class="sidebar-user">
 
                         <div id="user-avatar"
                              class="user-avatar">
                             U
                         </div>
+
 
                         <div class="user-info">
 
@@ -395,10 +549,14 @@
                     </div>
 
 
+                    <!-- Logout -->
+
                     <button id="logout-button"
                             class="logout-button">
 
-                        <span>🚪</span>
+                        <span>
+                            🚪
+                        </span>
 
                         <span>
                             تسجيل الخروج
@@ -406,26 +564,44 @@
 
                     </button>
 
+
                 </div>
+
 
             </aside>
 
 
-            <!-- Main Content Area -->
+            <!-- ===========================
+                 MAIN CONTENT
+            ============================ -->
 
-            <main id="main-content" class="main-content">
+            <main id="main-content"
+                  class="main-content">
+
 
                 <!-- Topbar -->
 
-                <header id="topbar" class="topbar">
+                <header id="topbar"
+                        class="topbar">
+
+
+                    <!-- Right Section -->
 
                     <div class="topbar-right">
+
+
+                        <!-- Sidebar Toggle -->
 
                         <button id="sidebar-toggle"
                                 class="icon-button"
                                 aria-label="Toggle Sidebar">
+
                             ☰
+
                         </button>
+
+
+                        <!-- Breadcrumb -->
 
                         <div class="breadcrumb">
 
@@ -443,22 +619,38 @@
 
                         </div>
 
+
                     </div>
 
 
+                    <!-- Left Section -->
+
                     <div class="topbar-left">
+
+
+                        <!-- Theme -->
 
                         <button id="theme-toggle"
                                 class="icon-button"
                                 aria-label="Toggle Theme">
+
                             🌙
+
                         </button>
+
+
+                        <!-- Notifications -->
 
                         <button id="notifications-button"
                                 class="icon-button"
                                 aria-label="Notifications">
+
                             🔔
+
                         </button>
+
+
+                        <!-- User -->
 
                         <div class="topbar-user">
 
@@ -469,35 +661,42 @@
 
                         </div>
 
+
                     </div>
+
 
                 </header>
 
 
-                <!-- Dynamic Page Content -->
+                <!-- Dynamic Content -->
 
                 <div id="page-container"
                      class="page-container">
 
-                    <!-- Dashboard will be rendered by JavaScript -->
+                    <!-- JavaScript renders pages here -->
 
                 </div>
 
 
             </main>
 
+
         </section>
 
 
-        <!-- =====================================
+        <!-- ===============================
              GLOBAL MODAL
-        ====================================== -->
+        ================================ -->
 
         <div id="modal-overlay"
              class="modal-overlay hidden">
 
+
             <div id="modal-container"
                  class="modal-container">
+
+
+                <!-- Modal Header -->
 
                 <div class="modal-header">
 
@@ -505,31 +704,42 @@
                         نافذة
                     </h2>
 
+
                     <button id="modal-close"
-                            class="modal-close">
+                            class="modal-close"
+                            aria-label="Close Modal">
+
                         ×
+
                     </button>
 
                 </div>
+
+
+                <!-- Modal Content -->
 
                 <div id="modal-content"
                      class="modal-content">
 
                 </div>
 
+
+                <!-- Modal Footer -->
+
                 <div id="modal-footer"
                      class="modal-footer">
 
                 </div>
+
 
             </div>
 
         </div>
 
 
-        <!-- =====================================
+        <!-- ===============================
              TOAST NOTIFICATIONS
-        ====================================== -->
+        ================================ -->
 
         <div id="toast-container"
              class="toast-container">
@@ -540,25 +750,26 @@
     </div>
 
 
-    <!-- =========================================
-         JAVASCRIPT FILES
-    ========================================== -->
+    <!-- ===============================
+         JAVASCRIPT
+         Relative paths for GitHub Pages
+    ================================ -->
 
-    <script src="js/storage.js"></script>
+    <script src="./js/storage.js"></script>
 
-    <script src="js/auth.js"></script>
+    <script src="./js/auth.js"></script>
 
-    <script src="js/navigation.js"></script>
+    <script src="./js/navigation.js"></script>
 
-    <script src="js/specialties.js"></script>
+    <script src="./js/specialties.js"></script>
 
-    <script src="js/lessons.js"></script>
+    <script src="./js/lessons.js"></script>
 
-    <script src="js/exams.js"></script>
+    <script src="./js/exams.js"></script>
 
-    <script src="js/admin.js"></script>
+    <script src="./js/admin.js"></script>
 
-    <script src="js/app.js"></script>
+    <script src="./js/app.js"></script>
 
 
 </body>
