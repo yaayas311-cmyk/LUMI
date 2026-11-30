@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <!-- Basic Information -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Platform Information -->
+    <title>MEDICAL LEARNING PLATFORM</title>
+    <meta name="description" content="منصة تعليمية طبية تفاعلية لجميع التخصصات الطبية">
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#0B1F3A">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         APPLICATION ROOT
+    ========================================== -->
+
+    <div id="app">
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen">
+
+            <div class="loading-content">
+
+                <div class="loading-logo">
+                    <span class="logo-icon">✦</span>
+                </div>
+
+                <h1 id="platform-name">MEDICAL LEARNING</h1>
+
+                <p>منصة التعلم الطبي</p>
+
+                <div class="loading-spinner"></div>
+
+                <span class="loading-text">
+                    جاري تحميل المنصة...
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             LOGIN PAGE
+        ====================================== -->
+
+        <section id="login-page" class="page login-page hidden">
+
+            <div class="login-container">
+
+                <div class="login-brand">
+
+                    <div class="brand-logo">
+                        <img id="login-logo"
+                             src="assets/logos/logo.png"
+                             alt="Platform Logo">
+                    </div>
+
+                    <h1 id="login-platform-name">
+                        MEDICAL LEARNING
+                    </h1>
+
+                    <p class="brand-subtitle">
+                        المنصة الطبية التعليمية
+                    </p>
+
+                </div>
+
+
+                <div class="login-card">
+
+                    <div class="login-card-header">
+
+                        <h2>مرحباً بك</h2>
+
+                        <p>
+                            سجل دخولك للبدء بالتعلم
+                        </p>
+
+                    </div>
+
+
+                    <form id="login-form">
+
+                        <div class="form-group">
+
+                            <label for="student-name">
+                                اسم الطالب
+                            </label>
+
+                            <input
+                                type="text"
+                                id="student-name"
+                                name="studentName"
+                                placeholder="أدخل اسمك"
+                                autocomplete="name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="student-code">
+                                رمز الدخول
+                            </label>
+
+                            <input
+                                type="password"
+                                id="student-code"
+                                name="studentCode"
+                                placeholder="أدخل رمز الدخول"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            id="login-button"
+                            class="btn btn-primary login-button">
+
+                            <span>دخول إلى المنصة</span>
+
+                            <span class="button-icon">←</span>
+
+                        </button>
+
+                    </form>
+
+
+                    <div class="login-footer">
+
+                        <p>
+                            منصة تعليمية طبية تفاعلية
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="login-features">
+
+                    <div class="login-feature">
+                        <span class="feature-icon">📚</span>
+                        <span>التعلم</span>
+                    </div>
+
+                    <div class="login-feature">
+                        <span class="feature-icon">🧪</span>
+                        <span>المحاكاة</span>
+                    </div>
+
+                    <div class="login-feature">
+                        <span class="feature-icon">📝</span>
+                        <span>الاختبارات</span>
+                    </div>
+
+                    <div class="login-feature">
+                        <span class="feature-icon">🧬</span>
+                        <span>التطبيق العملي</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             MAIN APPLICATION
+        ====================================== -->
+
+        <section id="main-app" class="page main-app hidden">
+
+            <!-- Sidebar -->
+
+            <aside id="sidebar" class="sidebar">
+
+                <div class="sidebar-brand">
+
+                    <div class="sidebar-logo">
+                        <img src="assets/logos/logo.png"
+                             alt="Logo">
+                    </div>
+
+                    <div class="sidebar-brand-text">
+
+                        <h2 id="sidebar-platform-name">
+                            MEDICAL LEARNING
+                        </h2>
+
+                        <span>
+                            المنصة الطبية التعليمية
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Navigation -->
+
+                <nav id="main-navigation" class="main-navigation">
+
+                    <div class="nav-section-title">
+                        القائمة الرئيسية
+                    </div>
+
+                    <button class="nav-item active"
+                            data-page="dashboard">
+
+                        <span class="nav-icon">🏠</span>
+
+                        <span class="nav-label">
+                            الرئيسية
+                        </span>
+
+                    </button>
+
+
+                    <button class="nav-item"
+                            data-page="specialties">
+
+                        <span class="nav-icon">🎓</span>
+
+                        <span class="nav-label">
+                            التخصصات
+                        </span>
+
+                    </button>
+
+
+                    <button class="nav-item"
+                            data-page="learning">
+
+                        <span class="nav-icon">📚</span>
+
+                        <span class="nav-label">
+                            التعلم
+                        </span>
+
+                    </button>
+
+
+                    <button class="nav-item"
+                            data-page="practical">
+
+                        <span class="nav-icon">🧪</span>
+
+                        <span class="nav-label">
+                            التدريب العملي
+                        </span>
+
+                    </button>
+
+
+                    <button class="nav-item"
+                            data-page="interactive">
+
+                        <span class="nav-icon">🧬</span>
+
+                        <span class="nav-label">
+                            التعليم التفاعلي
+                        </span>
+
+                    </button>
+
+
+                    <button class="nav-item"
+                            data-page="exams">
+
+                        <span class="nav-icon">📝</span>
+
+                        <span class="nav-label">
+                            الاختبارات
+                        </span>
+
+                    </button>
+
+
+                    <button class="nav-item"
+                            data-page="library">
+
+                        <span class="nav-icon">📖</span>
+
+                        <span class="nav-label">
+                            المكتبة
+                        </span>
+
+                    </button>
+
+
+                    <button class="nav-item"
+                            data-page="favorites">
+
+                        <span class="nav-icon">⭐</span>
+
+                        <span class="nav-label">
+                            المفضلة
+                        </span>
+
+                    </button>
+
+
+                    <button class="nav-item"
+                            data-page="notes">
+
+                        <span class="nav-icon">🗒️</span>
+
+                        <span class="nav-label">
+                            ملاحظاتي
+                        </span>
+
+                    </button>
+
+
+                    <div class="nav-section-title">
+                        النظام
+                    </div>
+
+
+                    <button class="nav-item"
+                            data-page="admin">
+
+                        <span class="nav-icon">⚙️</span>
+
+                        <span class="nav-label">
+                            إدارة المنصة
+                        </span>
+
+                    </button>
+
+
+                    <button class="nav-item"
+                            data-page="settings">
+
+                        <span class="nav-icon">🔧</span>
+
+                        <span class="nav-label">
+                            الإعدادات
+                        </span>
+
+                    </button>
+
+                </nav>
+
+
+                <!-- Sidebar Footer -->
+
+                <div class="sidebar-footer">
+
+                    <div class="sidebar-user">
+
+                        <div id="user-avatar"
+                             class="user-avatar">
+                            U
+                        </div>
+
+                        <div class="user-info">
+
+                            <strong id="sidebar-user-name">
+                                الطالب
+                            </strong>
+
+                            <span>
+                                Student
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <button id="logout-button"
+                            class="logout-button">
+
+                        <span>🚪</span>
+
+                        <span>
+                            تسجيل الخروج
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </aside>
+
+
+            <!-- Main Content Area -->
+
+            <main id="main-content" class="main-content">
+
+                <!-- Topbar -->
+
+                <header id="topbar" class="topbar">
+
+                    <div class="topbar-right">
+
+                        <button id="sidebar-toggle"
+                                class="icon-button"
+                                aria-label="Toggle Sidebar">
+                            ☰
+                        </button>
+
+                        <div class="breadcrumb">
+
+                            <span>
+                                المنصة
+                            </span>
+
+                            <span class="breadcrumb-separator">
+                                /
+                            </span>
+
+                            <strong id="current-page-title">
+                                الرئيسية
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="topbar-left">
+
+                        <button id="theme-toggle"
+                                class="icon-button"
+                                aria-label="Toggle Theme">
+                            🌙
+                        </button>
+
+                        <button id="notifications-button"
+                                class="icon-button"
+                                aria-label="Notifications">
+                            🔔
+                        </button>
+
+                        <div class="topbar-user">
+
+                            <div id="topbar-avatar"
+                                 class="user-avatar">
+                                U
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </header>
+
+
+                <!-- Dynamic Page Content -->
+
+                <div id="page-container"
+                     class="page-container">
+
+                    <!-- Dashboard will be rendered by JavaScript -->
+
+                </div>
+
+
+            </main>
+
+        </section>
+
+
+        <!-- =====================================
+             GLOBAL MODAL
+        ====================================== -->
+
+        <div id="modal-overlay"
+             class="modal-overlay hidden">
+
+            <div id="modal-container"
+                 class="modal-container">
+
+                <div class="modal-header">
+
+                    <h2 id="modal-title">
+                        نافذة
+                    </h2>
+
+                    <button id="modal-close"
+                            class="modal-close">
+                        ×
+                    </button>
+
+                </div>
+
+                <div id="modal-content"
+                     class="modal-content">
+
+                </div>
+
+                <div id="modal-footer"
+                     class="modal-footer">
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             TOAST NOTIFICATIONS
+        ====================================== -->
+
+        <div id="toast-container"
+             class="toast-container">
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =========================================
+         JAVASCRIPT FILES
+    ========================================== -->
+
+    <script src="js/storage.js"></script>
+
+    <script src="js/auth.js"></script>
+
+    <script src="js/navigation.js"></script>
+
+    <script src="js/specialties.js"></script>
+
+    <script src="js/lessons.js"></script>
+
+    <script src="js/exams.js"></script>
+
+    <script src="js/admin.js"></script>
+
+    <script src="js/app.js"></script>
+
+
+</body>
+
+</html>
