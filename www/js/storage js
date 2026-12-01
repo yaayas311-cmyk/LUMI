@@ -2,6 +2,7 @@
    MEDICAL LEARNING HUB
    MAIN APPLICATION CONTROLLER
    File: www/js/app.js
+
    Compatible with:
    - storage.js
    - auth.js
@@ -10,10 +11,16 @@
    - lessons.js
    - exams.js
    - admin.js
+
+   Version: 2.0
 ========================================================= */
 
 (function () {
   "use strict";
+
+  /* =======================================================
+     GLOBAL MODULES
+  ======================================================= */
 
   const STORAGE = window.MEDStorage;
   const AUTH = window.MEDAuth;
@@ -22,6 +29,7 @@
   let currentPage = "dashboard";
   let currentSpecialtyId = null;
   let toastTimer = null;
+  let eventListenersBound = false;
 
   /* =======================================================
      HELPERS
@@ -48,15 +56,30 @@
 
   function safeCall(fn, fallback = null) {
     try {
-      return typeof fn === "function" ? fn() : fallback;
+      if (typeof fn === "function") {
+        return fn();
+      }
+
+      return fallback;
     } catch (error) {
-      console.error(error);
+      console.error("MEDApp error:", error);
       return fallback;
     }
   }
 
+  function safeArray(value) {
+    return Array.isArray(value) ? value : [];
+  }
+
+  function normalizeID(value) {
+    return String(value ?? "");
+  }
+
   function getStudent() {
-    if (AUTH && typeof AUTH.getCurrentStudent === "function") {
+    if (
+      AUTH &&
+      typeof AUTH.getCurrentStudent === "function"
+    ) {
       return AUTH.getCurrentStudent();
     }
 
@@ -68,79 +91,183 @@
   }
 
   function getSpecialties() {
-    return STORAGE?.getSpecialties?.() || [];
+    return safeArray(
+      STORAGE?.getSpecialties?.()
+    );
   }
 
   function getLessons() {
-    return STORAGE?.getLessons?.() || [];
+    return safeArray(
+      STORAGE?.getLessons?.()
+    );
   }
 
   function getExams() {
-    return STORAGE?.getExams?.() || [];
+    return safeArray(
+      STORAGE?.getExams?.()
+    );
   }
 
   function getNotes() {
-    return STORAGE?.getNotes?.() || [];
+    return safeArray(
+      STORAGE?.getNotes?.()
+    );
   }
 
   function getFavorites() {
-    return STORAGE?.getFavorites?.() || [];
+    return safeArray(
+      STORAGE?.getFavorites?.()
+    );
   }
 
   function getSpecialty(id) {
-    return STORAGE?.getSpecialty?.(id) || null;
+    if (!STORAGE) return null;
+
+    if (typeof STORAGE.getSpecialty === "function") {
+      return STORAGE.getSpecialty(id);
+    }
+
+    if (typeof STORAGE.getSpecialtyByID === "function") {
+      return STORAGE.getSpecialtyByID(id);
+    }
+
+    return getSpecialties().find(
+      item => normalizeID(item.id) === normalizeID(id)
+    ) || null;
   }
 
   function getLesson(id) {
-    return STORAGE?.getLesson?.(id) || null;
+    if (!STORAGE) return null;
+
+    if (typeof STORAGE.getLesson === "function") {
+      return STORAGE.getLesson(id);
+    }
+
+    if (typeof STORAGE.getLessonByID === "function") {
+      return STORAGE.getLessonByID(id);
+    }
+
+    return getLessons().find(
+      item => normalizeID(item.id) === normalizeID(id)
+    ) || null;
   }
 
   function getExam(id) {
-    return STORAGE?.getExam?.(id) || null;
+    if (!STORAGE) return null;
+
+    if (typeof STORAGE.getExam === "function") {
+      return STORAGE.getExam(id);
+    }
+
+    if (typeof STORAGE.getExamByID === "function") {
+      return STORAGE.getExamByID(id);
+    }
+
+    return getExams().find(
+      item => normalizeID(item.id) === normalizeID(id)
+    ) || null;
+  }
+
+  function getSpecialtyID(item) {
+    return (
+      item?.specialtyId ??
+      item?.specialtyID ??
+      item?.specialty_id ??
+      null
+    );
   }
 
   function getLessonsBySpecialty(id) {
-    if (STORAGE?.getLessonsBySpecialty) {
-      return STORAGE.getLessonsBySpecialty(id);
+    if (
+      STORAGE &&
+      typeof STORAGE.getLessonsBySpecialty === "function"
+    ) {
+      return safeArray(
+        STORAGE.getLessonsBySpecialty(id)
+      );
     }
 
-    return getLessons().filter(item => item.specialtyId === id);
+    return getLessons().filter(item =>
+      normalizeID(getSpecialtyID(item)) === normalizeID(id)
+    );
   }
 
   function getExamsBySpecialty(id) {
-    if (STORAGE?.getExamsBySpecialty) {
-      return STORAGE.getExamsBySpecialty(id);
+    if (
+      STORAGE &&
+      typeof STORAGE.getExamsBySpecialty === "function"
+    ) {
+      return safeArray(
+        STORAGE.getExamsBySpecialty(id)
+      );
     }
 
-    return getExams().filter(item => item.specialtyId === id);
+    return getExams().filter(item =>
+      normalizeID(getSpecialtyID(item)) === normalizeID(id)
+    );
   }
 
-  function setPageTitle(title) {
-    const titleElement = getElement("current-page-title");
-
-    if (titleElement) {
-      titleElement.textContent = title;
-    }
+  function getSpecialtyName(specialty) {
+    return (
+      specialty?.nameArabic ||
+      specialty?.nameAr ||
+      specialty?.name ||
+      specialty?.nameEnglish ||
+      specialty?.nameEn ||
+      "تخصص طبي"
+    );
   }
 
-  function setPageContent(html) {
-    const container =
-      getElement("page-container") ||
-      getElement("pages-container");
+  function getLessonTitle(lesson) {
+    return (
+      lesson?.titleArabic ||
+      lesson?.titleAr ||
+      lesson?.title ||
+      lesson?.titleEnglish ||
+      lesson?.titleEn ||
+      "درس"
+    );
+  }
 
-    if (!container) {
-      console.error("Page container was not found.");
-      return;
-    }
-
-    container.innerHTML = html;
+  function getExamTitle(exam) {
+    return (
+      exam?.titleArabic ||
+      exam?.titleAr ||
+      exam?.title ||
+      exam?.titleEnglish ||
+      exam?.titleEn ||
+      "امتحان"
+    );
   }
 
   function getPageContainer() {
     return (
       getElement("page-container") ||
-      getElement("pages-container")
+      getElement("pages-container") ||
+      getElement("main-content")
     );
+  }
+
+  function setPageTitle(title) {
+    const element = getElement("current-page-title");
+
+    if (element) {
+      element.textContent = title || "";
+    }
+  }
+
+  function setPageContent(html) {
+    const container = getPageContainer();
+
+    if (!container) {
+      console.error(
+        "MEDApp: page container not found."
+      );
+
+      return;
+    }
+
+    container.innerHTML = html;
   }
 
   function isAdmin() {
@@ -153,27 +280,33 @@
   }
 
   /* =======================================================
-     TOAST SYSTEM
+     TOAST
   ======================================================= */
 
-  function showToast(message, type = "info", duration = 3500) {
+  function showToast(
+    message,
+    type = "info",
+    duration = 3500
+  ) {
     let container = getElement("toast-container");
 
     if (!container) {
       container = document.createElement("div");
+
       container.id = "toast-container";
       container.className = "toast-container";
+
       document.body.appendChild(container);
     }
 
     if (toastTimer) {
       clearTimeout(toastTimer);
-      toastTimer = null;
     }
 
     container.innerHTML = "";
 
     const toast = document.createElement("div");
+
     toast.className = `toast toast-${type}`;
 
     const icons = {
@@ -187,6 +320,7 @@
       <span class="toast-icon">
         ${icons[type] || icons.info}
       </span>
+
       <span class="toast-message">
         ${escapeHTML(message)}
       </span>
@@ -208,39 +342,39 @@
   }
 
   /* =======================================================
-     MODAL SYSTEM
+     MODAL
   ======================================================= */
 
   function openModal(options = {}) {
     const overlay = getElement("modal-overlay");
     const modal = getElement("modal");
 
-    const titleElement = getElement("modal-title");
-    const contentElement = getElement("modal-content");
-    const footerElement = getElement("modal-footer");
+    const title = getElement("modal-title");
+    const content = getElement("modal-content");
+    const footer = getElement("modal-footer");
 
     if (!overlay || !modal) {
-      console.warn("Modal elements are missing.");
+      console.warn("MEDApp: modal not found.");
       return;
     }
 
-    if (titleElement) {
-      titleElement.textContent = options.title || "";
+    if (title) {
+      title.textContent = options.title || "";
     }
 
-    if (contentElement) {
-      contentElement.innerHTML = options.content || "";
+    if (content) {
+      content.innerHTML = options.content || "";
     }
 
-    if (footerElement) {
-      footerElement.innerHTML = options.footer || "";
+    if (footer) {
+      footer.innerHTML = options.footer || "";
     }
-
-    overlay.classList.add("active");
-    modal.classList.add("active");
 
     overlay.style.display = "flex";
     modal.style.display = "block";
+
+    overlay.classList.add("active");
+    modal.classList.add("active");
 
     document.body.classList.add("modal-open");
   }
@@ -267,55 +401,64 @@
   ======================================================= */
 
   function applyTheme(theme) {
-    const normalizedTheme =
+    const normalized =
       theme === "light" ? "light" : "dark";
 
     document.documentElement.setAttribute(
       "data-theme",
-      normalizedTheme
+      normalized
     );
 
     document.body.setAttribute(
       "data-theme",
-      normalizedTheme
+      normalized
     );
 
     document.body.classList.toggle(
       "light-theme",
-      normalizedTheme === "light"
+      normalized === "light"
     );
 
     document.body.classList.toggle(
       "dark-theme",
-      normalizedTheme === "dark"
+      normalized === "dark"
     );
 
-    const settings = STORAGE?.getSettings?.() || {};
+    if (STORAGE?.updateSettings) {
+      const settings = STORAGE.getSettings?.() || {};
 
-    if (settings.theme !== normalizedTheme) {
-      STORAGE?.updateSettings?.({
-        theme: normalizedTheme
-      });
+      if (settings.theme !== normalized) {
+        STORAGE.updateSettings({
+          theme: normalized
+        });
+      }
     }
   }
 
   function toggleTheme() {
-    const currentTheme =
+    const current =
       document.documentElement.getAttribute("data-theme") ||
       STORAGE?.getSettings?.()?.theme ||
       "dark";
 
-    const newTheme =
-      currentTheme === "dark" ? "light" : "dark";
+    const next =
+      current === "dark" ? "light" : "dark";
 
-    applyTheme(newTheme);
+    applyTheme(next);
 
     showToast(
-      newTheme === "light"
+      next === "light"
         ? "تم تفعيل الوضع الفاتح"
         : "تم تفعيل الوضع الداكن",
       "success"
     );
+  }
+
+  function initializeTheme() {
+    const settings =
+      STORAGE?.getSettings?.() || {};
+
+    applyTheme(settings.theme || "dark");
   }
 
   /* =======================================================
@@ -333,23 +476,27 @@
 
     if (!overlay) {
       overlay = document.createElement("div");
+
       overlay.id = "sidebar-overlay";
       overlay.className = "sidebar-overlay";
 
       document.body.appendChild(overlay);
 
-      overlay.addEventListener("click", closeSidebar);
+      overlay.addEventListener(
+        "click",
+        closeSidebar
+      );
     }
 
     overlay.classList.add("active");
   }
 
   function closeSidebar() {
-    const sidebar = getElement("sidebar");
-    const overlay = getElement("sidebar-overlay");
+    getElement("sidebar")?.classList.remove("open");
 
-    sidebar?.classList.remove("open");
-    overlay?.classList.remove("active");
+    getElement("sidebar-overlay")?.classList.remove(
+      "active"
+    );
   }
 
   function toggleSidebar() {
@@ -357,11 +504,9 @@
 
     if (!sidebar) return;
 
-    if (sidebar.classList.contains("open")) {
-      closeSidebar();
-    } else {
-      openSidebar();
-    }
+    sidebar.classList.contains("open")
+      ? closeSidebar()
+      : openSidebar();
   }
 
   /* =======================================================
@@ -373,11 +518,11 @@
       item.classList.remove("active");
     });
 
-    const activeItem = $(
+    const active = $(
       `.nav-item[data-page="${page}"]`
     );
 
-    activeItem?.classList.add("active");
+    active?.classList.add("active");
   }
 
   function navigateTo(page) {
@@ -434,8 +579,96 @@
         break;
 
       default:
+        currentPage = "dashboard";
         renderDashboard();
     }
+  }
+
+  /* =======================================================
+     SPECIALTY CARD
+  ======================================================= */
+
+  function renderSpecialtyCards(specialties) {
+    specialties = safeArray(specialties);
+
+    if (!specialties.length) {
+      return `
+        <div class="empty-state">
+          <div class="empty-state-icon">🎓</div>
+
+          <h3>لا توجد تخصصات حالياً</h3>
+
+          <p>
+            يمكنك إضافة التخصصات من لوحة الإدارة.
+          </p>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="specialties-grid">
+
+        ${specialties.map(specialty => {
+          const icon = specialty.iconImage
+            ? `
+              <img
+                src="${escapeHTML(specialty.iconImage)}"
+                alt="${escapeHTML(getSpecialtyName(specialty))}"
+              >
+            `
+            : escapeHTML(specialty.icon || "🎓");
+
+          const lessonsCount =
+            getLessonsBySpecialty(specialty.id).length;
+
+          return `
+            <article
+              class="specialty-card"
+              data-specialty-id="${escapeHTML(specialty.id)}"
+            >
+
+              <div class="specialty-card-icon">
+                ${icon}
+              </div>
+
+              <div class="specialty-card-content">
+
+                <h3>
+                  ${escapeHTML(getSpecialtyName(specialty))}
+                </h3>
+
+                <p>
+                  ${escapeHTML(
+                    specialty.description ||
+                    specialty.descriptionArabic ||
+                    "اكتشف المواد التعليمية لهذا التخصص."
+                  )}
+                </p>
+
+                <div class="specialty-card-footer">
+
+                  <span>
+                    ${lessonsCount} درس
+                  </span>
+
+                  <button
+                    class="btn btn-small btn-primary"
+                    data-action="open-specialty"
+                    data-id="${escapeHTML(specialty.id)}"
+                  >
+                    دخول التخصص
+                  </button>
+
+                </div>
+
+              </div>
+
+            </article>
+          `;
+        }).join("")}
+
+      </div>
+    `;
   }
 
   /* =======================================================
@@ -445,25 +678,37 @@
   function renderDashboard() {
     setPageTitle("الرئيسية");
 
-    const specialties = getSpecialties();
+    const specialties = getSpecialties().filter(
+      item => item.active !== false
+    );
+
     const lessons = getLessons();
     const exams = getExams();
     const favorites = getFavorites();
 
     const student = getStudent();
 
-    const completedLessons = Object.values(
-      STORAGE?.getProgress?.() || {}
-    ).filter(item => item.completed).length;
+    let completedLessons = 0;
 
-    const activeSpecialties = specialties.filter(
-      item => item.active !== false
-    );
+    if (STORAGE?.getProgress) {
+      const progress = STORAGE.getProgress();
+
+      if (Array.isArray(progress)) {
+        completedLessons = progress.filter(
+          item => item.completed
+        ).length;
+      } else if (progress && typeof progress === "object") {
+        completedLessons = Object.values(progress).filter(
+          item => item?.completed
+        ).length;
+      }
+    }
 
     setPageContent(`
       <section class="dashboard-page">
 
         <div class="dashboard-hero">
+
           <div class="dashboard-hero-content">
 
             <span class="hero-label">
@@ -472,7 +717,7 @@
 
             <h1>
               مرحباً،
-              <span id="welcome-student-name">
+              <span>
                 ${escapeHTML(student?.name || "الطالب")}
               </span>
             </h1>
@@ -496,6 +741,7 @@
             <div class="hero-orbit"></div>
             <div class="hero-symbol">✚</div>
           </div>
+
         </div>
 
         <div class="dashboard-stats">
@@ -504,11 +750,9 @@
             <div class="stat-icon">🎓</div>
             <div class="stat-info">
               <span class="stat-value">
-                ${activeSpecialties.length}
+                ${specialties.length}
               </span>
-              <span class="stat-label">
-                التخصصات
-              </span>
+              <span class="stat-label">التخصصات</span>
             </div>
           </div>
 
@@ -518,9 +762,7 @@
               <span class="stat-value">
                 ${lessons.length}
               </span>
-              <span class="stat-label">
-                الدروس
-              </span>
+              <span class="stat-label">الدروس</span>
             </div>
           </div>
 
@@ -530,9 +772,7 @@
               <span class="stat-value">
                 ${exams.length}
               </span>
-              <span class="stat-label">
-                الامتحانات
-              </span>
+              <span class="stat-label">الامتحانات</span>
             </div>
           </div>
 
@@ -542,9 +782,7 @@
               <span class="stat-value">
                 ${favorites.length}
               </span>
-              <span class="stat-label">
-                المفضلة
-              </span>
+              <span class="stat-label">المفضلة</span>
             </div>
           </div>
 
@@ -568,7 +806,7 @@
           </div>
 
           ${renderSpecialtyCards(
-            activeSpecialties.slice(0, 6)
+            specialties.slice(0, 6)
           )}
 
         </div>
@@ -611,7 +849,7 @@
             >
               <span class="quick-access-icon">🧬</span>
               <h3>التفاعلي</h3>
-              <p>التجارب والنماذج</p>
+              <p>النماذج والتجارب</p>
             </button>
 
             <button
@@ -633,92 +871,6 @@
   }
 
   /* =======================================================
-     SPECIALTY CARD
-  ======================================================= */
-
-  function renderSpecialtyCards(specialties) {
-    if (!specialties.length) {
-      return `
-        <div class="empty-state">
-          <div class="empty-state-icon">🎓</div>
-          <h3>لا توجد تخصصات حالياً</h3>
-          <p>سيتم إضافة التخصصات من لوحة الإدارة.</p>
-        </div>
-      `;
-    }
-
-    return `
-      <div class="specialties-grid">
-
-        ${specialties.map(specialty => {
-
-          const icon = specialty.iconImage
-            ? `
-              <img
-                src="${escapeHTML(specialty.iconImage)}"
-                alt="${escapeHTML(specialty.nameArabic)}"
-              >
-            `
-            : escapeHTML(specialty.icon || "🎓");
-
-          return `
-            <article
-              class="specialty-card"
-              data-specialty-id="${escapeHTML(specialty.id)}"
-            >
-
-              <div class="specialty-card-icon">
-                ${icon}
-              </div>
-
-              <div class="specialty-card-content">
-
-                <h3>
-                  ${escapeHTML(
-                    specialty.nameArabic ||
-                    specialty.name ||
-                    "تخصص طبي"
-                  )}
-                </h3>
-
-                <p>
-                  ${escapeHTML(
-                    specialty.description ||
-                    "اكتشف المواد التعليمية لهذا التخصص."
-                  )}
-                </p>
-
-                <div class="specialty-card-footer">
-
-                  <span>
-                    ${
-                      getLessonsBySpecialty(
-                        specialty.id
-                      ).length
-                    } درس
-                  </span>
-
-                  <button
-                    class="btn btn-small btn-primary"
-                    data-action="open-specialty"
-                    data-id="${escapeHTML(specialty.id)}"
-                  >
-                    دخول التخصص
-                  </button>
-
-                </div>
-
-              </div>
-
-            </article>
-          `;
-        }).join("")}
-
-      </div>
-    `;
-  }
-
-  /* =======================================================
      SPECIALTIES PAGE
   ======================================================= */
 
@@ -734,6 +886,7 @@
 
         <div class="page-header">
           <h1>التخصصات الطبية</h1>
+
           <p>
             اختر تخصصك للوصول إلى الدروس والمواد والامتحانات.
           </p>
@@ -753,26 +906,24 @@
     const specialty = getSpecialty(specialtyId);
 
     if (!specialty) {
-      showToast("لم يتم العثور على التخصص", "error");
+      showToast(
+        "لم يتم العثور على التخصص",
+        "error"
+      );
+
       renderSpecialties();
       return;
     }
 
     currentSpecialtyId = specialtyId;
 
-    setPageTitle(
-      specialty.nameArabic ||
-      specialty.name ||
-      "التخصص"
-    );
+    setPageTitle(getSpecialtyName(specialty));
 
-    const lessons = getLessonsBySpecialty(
-      specialtyId
-    );
+    const lessons =
+      getLessonsBySpecialty(specialtyId);
 
-    const exams = getExamsBySpecialty(
-      specialtyId
-    );
+    const exams =
+      getExamsBySpecialty(specialtyId);
 
     setPageContent(`
       <section class="specialty-details-page">
@@ -790,23 +941,26 @@
           <div class="specialty-detail-icon">
             ${
               specialty.iconImage
-                ? `<img src="${escapeHTML(specialty.iconImage)}">`
+                ? `
+                  <img
+                    src="${escapeHTML(specialty.iconImage)}"
+                    alt="${escapeHTML(getSpecialtyName(specialty))}"
+                  >
+                `
                 : escapeHTML(specialty.icon || "🎓")
             }
           </div>
 
           <div>
+
             <h1>
-              ${escapeHTML(
-                specialty.nameArabic ||
-                specialty.name ||
-                ""
-              )}
+              ${escapeHTML(getSpecialtyName(specialty))}
             </h1>
 
             <p>
               ${escapeHTML(
                 specialty.description ||
+                specialty.descriptionArabic ||
                 "مواد ودروس تعليمية لهذا التخصص."
               )}
             </p>
@@ -815,6 +969,7 @@
               <span>📚 ${lessons.length} درس</span>
               <span>📝 ${exams.length} امتحان</span>
             </div>
+
           </div>
 
         </div>
@@ -840,6 +995,8 @@
   ======================================================= */
 
   function renderLessonCards(lessons) {
+    lessons = safeArray(lessons);
+
     if (!lessons.length) {
       return `
         <div class="empty-state">
@@ -854,15 +1011,22 @@
       <div class="lessons-grid">
 
         ${lessons.map(lesson => {
-
           const progress =
             STORAGE?.getLessonProgress?.(lesson.id) ||
-            { percentage: 0, completed: false };
+            {
+              percentage: 0,
+              completed: false
+            };
 
-          const title =
-            lesson.titleArabic ||
-            lesson.title ||
-            "درس جديد";
+          const title = getLessonTitle(lesson);
+
+          const percentage = Math.min(
+            100,
+            Math.max(
+              0,
+              Number(progress.percentage || 0)
+            )
+          );
 
           return `
             <article class="lesson-card">
@@ -886,7 +1050,11 @@
 
                 ${
                   progress.completed
-                    ? `<span class="lesson-completed-badge">✓ مكتمل</span>`
+                    ? `
+                      <span class="lesson-completed-badge">
+                        ✓ مكتمل
+                      </span>
+                    `
                     : ""
                 }
 
@@ -906,19 +1074,16 @@
                 </p>
 
                 <div class="lesson-progress">
+
                   <div class="progress-bar">
                     <div
                       class="progress-fill"
-                      style="width:${Math.min(
-                        100,
-                        Math.max(0, progress.percentage || 0)
-                      )}%"
+                      style="width:${percentage}%"
                     ></div>
                   </div>
 
-                  <span>
-                    ${progress.percentage || 0}%
-                  </span>
+                  <span>${percentage}%</span>
+
                 </div>
 
                 <button
@@ -959,6 +1124,7 @@
 
         <div class="page-header">
           <h1>مركز التعلم</h1>
+
           <p>
             جميع المواد والدروس التعليمية مرتبة حسب التخصص.
           </p>
@@ -981,11 +1147,15 @@
   ======================================================= */
 
   function renderExamCards(exams) {
+    exams = safeArray(exams);
+
     if (!exams.length) {
       return `
         <div class="empty-state">
           <div class="empty-state-icon">📝</div>
+
           <h3>لا توجد امتحانات</h3>
+
           <p>سيتم إضافة الامتحانات لاحقاً.</p>
         </div>
       `;
@@ -1004,11 +1174,7 @@
             <div class="exam-card-content">
 
               <h3>
-                ${escapeHTML(
-                  exam.titleArabic ||
-                  exam.title ||
-                  "امتحان"
-                )}
+                ${escapeHTML(getExamTitle(exam))}
               </h3>
 
               <p>
@@ -1019,10 +1185,13 @@
               </p>
 
               <div class="exam-card-meta">
-                <span>⏱ ${exam.duration || 30} دقيقة</span>
-                <span>📋 ${
-                  exam.questions?.length || 0
-                } سؤال</span>
+                <span>
+                  ⏱ ${Number(exam.duration || 30)} دقيقة
+                </span>
+
+                <span>
+                  📋 ${safeArray(exam.questions).length} سؤال
+                </span>
               </div>
 
               <button
@@ -1058,6 +1227,7 @@
 
         <div class="page-header">
           <h1>الامتحانات</h1>
+
           <p>
             اختبر معلوماتك من خلال امتحانات MCQ وTrue / False.
           </p>
@@ -1074,7 +1244,16 @@
   ======================================================= */
 
   function startExam(examId) {
-    if (!examId) return;
+    const exam = getExam(examId);
+
+    if (!exam) {
+      showToast(
+        "لم يتم العثور على الامتحان",
+        "error"
+      );
+
+      return;
+    }
 
     if (
       window.MEDExams &&
@@ -1085,13 +1264,13 @@
     }
 
     showToast(
-      "وحدة الامتحانات غير جاهزة حالياً",
+      "وحدة الامتحانات غير جاهزة",
       "warning"
     );
   }
 
   /* =======================================================
-     PRACTICAL PAGE
+     PRACTICAL
   ======================================================= */
 
   function renderPractical() {
@@ -1102,6 +1281,7 @@
 
         <div class="page-header">
           <h1>المحاكاة العملية</h1>
+
           <p>
             تعلم المهارات الطبية والمخبرية من خلال محاكاة تعليمية.
           </p>
@@ -1111,10 +1291,13 @@
 
           <article class="interactive-card">
             <div class="interactive-card-icon">🧪</div>
+
             <h3>المختبر الافتراضي</h3>
+
             <p>
               محاكاة الإجراءات المختبرية والتحاليل.
             </p>
+
             <button
               class="btn btn-primary"
               data-action="coming-soon"
@@ -1126,10 +1309,13 @@
 
           <article class="interactive-card">
             <div class="interactive-card-icon">💉</div>
+
             <h3>التدريب على الحقن</h3>
+
             <p>
               تعلم مواقع الحقن والإجراءات الأساسية.
             </p>
+
             <button
               class="btn btn-primary"
               data-action="coming-soon"
@@ -1141,10 +1327,13 @@
 
           <article class="interactive-card">
             <div class="interactive-card-icon">🔬</div>
+
             <h3>المهارات المجهرية</h3>
+
             <p>
               التعرف على العينات والمشاهدات المجهرية.
             </p>
+
             <button
               class="btn btn-primary"
               data-action="coming-soon"
@@ -1161,7 +1350,7 @@
   }
 
   /* =======================================================
-     INTERACTIVE PAGE
+     INTERACTIVE
   ======================================================= */
 
   function renderInteractive() {
@@ -1172,6 +1361,7 @@
 
         <div class="page-header">
           <h1>التعلم التفاعلي</h1>
+
           <p>
             نماذج ثلاثية الأبعاد وأدوات تعليمية تفاعلية.
           </p>
@@ -1181,10 +1371,13 @@
 
           <article class="interactive-card">
             <div class="interactive-card-icon">🫀</div>
+
             <h3>التشريح ثلاثي الأبعاد</h3>
+
             <p>
               استكشاف أعضاء جسم الإنسان.
             </p>
+
             <button
               class="btn btn-primary"
               data-action="coming-soon"
@@ -1196,10 +1389,13 @@
 
           <article class="interactive-card">
             <div class="interactive-card-icon">🩸</div>
+
             <h3>استكشاف خلايا الدم</h3>
+
             <p>
               التعرف على أشكال خلايا الدم الطبيعية وغير الطبيعية.
             </p>
+
             <button
               class="btn btn-primary"
               data-action="coming-soon"
@@ -1211,10 +1407,13 @@
 
           <article class="interactive-card">
             <div class="interactive-card-icon">🧬</div>
+
             <h3>النماذج الجزيئية</h3>
+
             <p>
               استكشاف الجزيئات والبنية الحيوية.
             </p>
+
             <button
               class="btn btn-primary"
               data-action="coming-soon"
@@ -1237,13 +1436,12 @@
   function renderLibrary() {
     setPageTitle("المكتبة");
 
-    const lessons = getLessons();
-
     setPageContent(`
       <section class="library-page">
 
         <div class="page-header">
           <h1>المكتبة التعليمية</h1>
+
           <p>
             مكتبة الدروس والمواد التعليمية.
           </p>
@@ -1258,7 +1456,7 @@
         </div>
 
         <div id="library-results">
-          ${renderLessonCards(lessons)}
+          ${renderLessonCards(getLessons())}
         </div>
 
       </section>
@@ -1284,6 +1482,7 @@
 
         <div class="page-header">
           <h1>المفضلة</h1>
+
           <p>
             الدروس التي قمت بحفظها.
           </p>
@@ -1311,6 +1510,7 @@
 
           <div>
             <h1>ملاحظاتي</h1>
+
             <p>
               سجل ملاحظاتك التعليمية الخاصة.
             </p>
@@ -1329,6 +1529,7 @@
           notes.length
             ? `
               <div class="notes-grid">
+
                 ${notes.map(note => `
                   <article class="note-card">
 
@@ -1362,13 +1563,20 @@
 
                   </article>
                 `).join("")}
+
               </div>
             `
             : `
               <div class="empty-state">
+
                 <div class="empty-state-icon">📝</div>
+
                 <h3>لا توجد ملاحظات</h3>
-                <p>ابدأ بإضافة ملاحظتك الأولى.</p>
+
+                <p>
+                  ابدأ بإضافة ملاحظتك الأولى.
+                </p>
+
               </div>
             `
         }
@@ -1379,16 +1587,21 @@
 
   function openNoteForm(noteId = null) {
     const note = noteId
-      ? STORAGE?.getNotes?.().find(item => item.id === noteId)
+      ? getNotes().find(
+          item => normalizeID(item.id) === normalizeID(noteId)
+        )
       : null;
 
     openModal({
-      title: note ? "تعديل الملاحظة" : "إضافة ملاحظة",
+      title: note
+        ? "تعديل الملاحظة"
+        : "إضافة ملاحظة",
 
       content: `
         <form id="note-form">
 
           <div class="form-group">
+
             <label for="note-title">
               عنوان الملاحظة
             </label>
@@ -1399,9 +1612,11 @@
               value="${escapeHTML(note?.title || "")}"
               required
             >
+
           </div>
 
           <div class="form-group">
+
             <label for="note-content">
               محتوى الملاحظة
             </label>
@@ -1411,6 +1626,7 @@
               rows="6"
               required
             >${escapeHTML(note?.content || "")}</textarea>
+
           </div>
 
         </form>
@@ -1436,24 +1652,31 @@
   }
 
   function saveNote(noteId = null) {
-    const title = getElement("note-title")?.value.trim();
-    const content = getElement("note-content")?.value.trim();
+    const title =
+      getElement("note-title")?.value.trim();
+
+    const content =
+      getElement("note-content")?.value.trim();
 
     if (!title || !content) {
       showToast(
         "يرجى إدخال عنوان ومحتوى الملاحظة",
         "warning"
       );
+
       return;
     }
 
     let success = false;
 
     if (noteId) {
-      success = STORAGE.updateNote(noteId, {
-        title,
-        content
-      });
+      success = STORAGE.updateNote(
+        noteId,
+        {
+          title,
+          content
+        }
+      );
     } else {
       success = !!STORAGE.addNote({
         title,
@@ -1462,13 +1685,20 @@
     }
 
     if (!success) {
-      showToast("تعذر حفظ الملاحظة", "error");
+      showToast(
+        "تعذر حفظ الملاحظة",
+        "error"
+      );
+
       return;
     }
 
     closeModal();
 
-    showToast("تم حفظ الملاحظة", "success");
+    showToast(
+      "تم حفظ الملاحظة",
+      "success"
+    );
 
     renderNotes();
   }
@@ -1478,13 +1708,21 @@
       return;
     }
 
-    const success = STORAGE.deleteNote(noteId);
+    const success =
+      STORAGE?.deleteNote?.(noteId);
 
     if (success) {
-      showToast("تم حذف الملاحظة", "success");
+      showToast(
+        "تم حذف الملاحظة",
+        "success"
+      );
+
       renderNotes();
     } else {
-      showToast("تعذر حذف الملاحظة", "error");
+      showToast(
+        "تعذر حذف الملاحظة",
+        "error"
+      );
     }
   }
 
@@ -1495,14 +1733,18 @@
   function renderSettings() {
     setPageTitle("الإعدادات");
 
-    const settings = STORAGE?.getSettings?.() || {};
-    const storageInfo = STORAGE?.getStorageInfo?.() || {};
+    const settings =
+      STORAGE?.getSettings?.() || {};
+
+    const storageInfo =
+      STORAGE?.getStorageInfo?.() || {};
 
     setPageContent(`
       <section class="settings-page">
 
         <div class="page-header">
           <h1>الإعدادات</h1>
+
           <p>
             إدارة إعدادات المنصة وحساب الطالب.
           </p>
@@ -1515,9 +1757,15 @@
             <h2>المظهر</h2>
 
             <div class="settings-row">
+
               <div>
-                <strong>الوضع الداكن</strong>
-                <p>تغيير مظهر المنصة</p>
+                <strong>الوضع الحالي</strong>
+
+                <p>
+                  ${settings.theme === "light"
+                    ? "الوضع الفاتح"
+                    : "الوضع الداكن"}
+                </p>
               </div>
 
               <button
@@ -1526,6 +1774,7 @@
               >
                 تبديل المظهر
               </button>
+
             </div>
 
           </div>
@@ -1537,6 +1786,7 @@
             <div class="settings-row">
               <div>
                 <strong>اسم الطالب</strong>
+
                 <p>
                   ${escapeHTML(getStudentName())}
                 </p>
@@ -1546,12 +1796,11 @@
             <div class="settings-row">
               <div>
                 <strong>رمز الدخول</strong>
+
                 <p>
-                  ${escapeHTML(
-                    getStudent()?.code
-                      ? "••••••••"
-                      : "غير متوفر"
-                  )}
+                  ${getStudent()?.code
+                    ? "••••••••"
+                    : "غير متوفر"}
                 </p>
               </div>
             </div>
@@ -1601,6 +1850,7 @@
             <h2>مساحة التخزين</h2>
 
             <div class="storage-information">
+
               <p>
                 الحجم المستخدم:
                 <strong>
@@ -1613,6 +1863,7 @@
                   ${storageInfo.megabytes || "0.00"} MB
                 </strong>
               </p>
+
             </div>
 
           </div>
@@ -1656,11 +1907,15 @@
     if (!isAdmin()) {
       setPageContent(`
         <div class="empty-state">
+
           <div class="empty-state-icon">🔒</div>
+
           <h2>غير مسموح بالدخول</h2>
+
           <p>
             هذه الصفحة مخصصة للمسؤول.
           </p>
+
         </div>
       `);
 
@@ -1680,6 +1935,7 @@
 
         <div class="page-header">
           <h1>لوحة الإدارة</h1>
+
           <p>
             إدارة التخصصات والدروس والامتحانات.
           </p>
@@ -1717,10 +1973,6 @@
     `);
   }
 
-  /* =======================================================
-     ADMIN FALLBACK ACTIONS
-  ======================================================= */
-
   function openAdminSpecialties() {
     if (
       window.MEDAdmin &&
@@ -1731,8 +1983,9 @@
     }
 
     renderAdmin();
+
     showToast(
-      "واجهة إدارة التخصصات غير متوفرة في وحدة الإدارة",
+      "واجهة إدارة التخصصات غير متوفرة",
       "warning"
     );
   }
@@ -1747,8 +2000,9 @@
     }
 
     renderAdmin();
+
     showToast(
-      "واجهة إدارة الدروس غير متوفرة في وحدة الإدارة",
+      "واجهة إدارة الدروس غير متوفرة",
       "warning"
     );
   }
@@ -1771,6 +2025,7 @@
     }
 
     renderAdmin();
+
     showToast(
       "واجهة إدارة الامتحانات غير متوفرة",
       "warning"
@@ -1785,7 +2040,11 @@
     const lesson = getLesson(lessonId);
 
     if (!lesson) {
-      showToast("لم يتم العثور على الدرس", "error");
+      showToast(
+        "لم يتم العثور على الدرس",
+        "error"
+      );
+
       return;
     }
 
@@ -1801,13 +2060,9 @@
   }
 
   function renderLessonFallback(lesson) {
-    setPageTitle(
-      lesson.titleArabic ||
-      lesson.title ||
-      "الدرس"
-    );
+    setPageTitle(getLessonTitle(lesson));
 
-    const slides = lesson.slides || [];
+    const slides = safeArray(lesson.slides);
 
     setPageContent(`
       <section class="lesson-viewer">
@@ -1820,23 +2075,22 @@
         </button>
 
         <div class="lesson-viewer-header">
+
           <h1>
-            ${escapeHTML(
-              lesson.titleArabic ||
-              lesson.title ||
-              ""
-            )}
+            ${escapeHTML(getLessonTitle(lesson))}
           </h1>
 
           <p>
             ${escapeHTML(lesson.description || "")}
           </p>
+
         </div>
 
         ${
           slides.length
             ? `
               <div class="lesson-slides">
+
                 ${slides.map((slide, index) => `
                   <article class="lesson-slide">
 
@@ -1856,10 +2110,16 @@
                     }
 
                     ${
-                      slide.titleArabic
+                      slide.titleArabic ||
+                      slide.titleAr ||
+                      slide.title
                         ? `
                           <h2>
-                            ${escapeHTML(slide.titleArabic)}
+                            ${escapeHTML(
+                              slide.titleArabic ||
+                              slide.titleAr ||
+                              slide.title
+                            )}
                           </h2>
                         `
                         : ""
@@ -1877,6 +2137,7 @@
 
                   </article>
                 `).join("")}
+
               </div>
             `
             : `
@@ -1903,23 +2164,32 @@
   ======================================================= */
 
   function completeLesson(lessonId) {
-    const success = STORAGE?.completeLesson?.(lessonId);
+    const success =
+      STORAGE?.completeLesson?.(lessonId);
 
     if (success) {
-      showToast("تم إكمال الدرس بنجاح", "success");
+      showToast(
+        "تم إكمال الدرس بنجاح",
+        "success"
+      );
 
       if (currentSpecialtyId) {
         renderSpecialtyDetails(currentSpecialtyId);
       } else {
         renderLearning();
       }
-    } else {
-      showToast("تعذر تحديث تقدم الدرس", "error");
+
+      return;
     }
+
+    showToast(
+      "تعذر تحديث تقدم الدرس",
+      "error"
+    );
   }
 
   /* =======================================================
-     FAVORITE TOGGLE
+     FAVORITES
   ======================================================= */
 
   function toggleFavoriteLesson(lessonId) {
@@ -1927,17 +2197,26 @@
 
     if (!lesson) return;
 
-    const success = STORAGE.toggleFavorite({
+    if (
+      typeof STORAGE?.toggleFavorite !== "function"
+    ) {
+      showToast(
+        "نظام المفضلة غير متوفر",
+        "error"
+      );
+
+      return;
+    }
+
+    STORAGE.toggleFavorite({
       id: lesson.id,
       type: "lesson",
-      title: lesson.titleArabic || lesson.title,
-      specialtyId: lesson.specialtyId
+      title: getLessonTitle(lesson),
+      specialtyId: getSpecialtyID(lesson)
     });
 
     showToast(
-      success
-        ? "تمت الإضافة إلى المفضلة"
-        : "تمت إزالة الدرس من المفضلة",
+      "تم تحديث المفضلة",
       "success"
     );
 
@@ -1949,30 +2228,26 @@
   ======================================================= */
 
   function searchLessons(query, container) {
-    const normalizedQuery = String(query || "")
+    const normalized = String(query || "")
       .trim()
       .toLowerCase();
 
     const results = getLessons().filter(lesson => {
-      const title = (
-        lesson.titleArabic ||
-        lesson.title ||
-        ""
-      ).toLowerCase();
+      const title = getLessonTitle(lesson).toLowerCase();
 
-      const description = (
-        lesson.description ||
-        ""
+      const description = String(
+        lesson.description || ""
       ).toLowerCase();
 
       return (
-        title.includes(normalizedQuery) ||
-        description.includes(normalizedQuery)
+        title.includes(normalized) ||
+        description.includes(normalized)
       );
     });
 
     if (container) {
-      container.innerHTML = renderLessonCards(results);
+      container.innerHTML =
+        renderLessonCards(results);
     }
   }
 
@@ -1981,32 +2256,62 @@
   ======================================================= */
 
   function exportBackup() {
-    const backup = STORAGE.exportBackup();
+    if (
+      !STORAGE ||
+      typeof STORAGE.exportBackup !== "function"
+    ) {
+      showToast(
+        "نظام النسخ الاحتياطي غير متوفر",
+        "error"
+      );
 
-    const blob = new Blob(
-      [JSON.stringify(backup, null, 2)],
-      {
-        type: "application/json"
-      }
-    );
+      return;
+    }
 
-    const url = URL.createObjectURL(blob);
+    try {
+      const backup = STORAGE.exportBackup();
 
-    const link = document.createElement("a");
+      const blob = new Blob(
+        [JSON.stringify(backup, null, 2)],
+        {
+          type: "application/json"
+        }
+      );
 
-    link.href = url;
-    link.download =
-      "medical-learning-backup-" +
-      new Date().toISOString().slice(0, 10) +
-      ".json";
+      const url = URL.createObjectURL(blob);
 
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+      const link = document.createElement("a");
 
-    URL.revokeObjectURL(url);
+      link.href = url;
 
-    showToast("تم تصدير النسخة الاحتياطية", "success");
+      link.download =
+        "medical-learning-backup-" +
+        new Date().toISOString().slice(0, 10) +
+        ".json";
+
+      document.body.appendChild(link);
+
+      link.click();
+
+      link.remove();
+
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+      }, 1000);
+
+      showToast(
+        "تم تصدير النسخة الاحتياطية",
+        "success"
+      );
+
+    } catch (error) {
+      console.error(error);
+
+      showToast(
+        "فشل تصدير النسخة الاحتياطية",
+        "error"
+      );
+    }
   }
 
   /* =======================================================
@@ -2014,10 +2319,15 @@
   ======================================================= */
 
   function importBackup() {
-    const input = getElement("backup-file-input");
+    const input =
+      getElement("backup-file-input");
 
     if (!input) {
-      showToast("ملف الاستعادة غير موجود", "error");
+      showToast(
+        "ملف الاستعادة غير موجود",
+        "error"
+      );
+
       return;
     }
 
@@ -2033,14 +2343,35 @@
       try {
         const backup = JSON.parse(reader.result);
 
-        const result = STORAGE.restoreBackup(backup);
+        if (
+          typeof STORAGE?.restoreBackup !== "function"
+        ) {
+          showToast(
+            "نظام الاستعادة غير متوفر",
+            "error"
+          );
 
-        if (!result.success) {
-          showToast(result.message, "error");
+          return;
+        }
+
+        const result =
+          STORAGE.restoreBackup(backup);
+
+        if (
+          result &&
+          result.success === false
+        ) {
+          showToast(
+            result.message ||
+            "فشلت استعادة النسخة الاحتياطية",
+            "error"
+          );
+
           return;
         }
 
         showToast(
+          result?.message ||
           "تمت استعادة البيانات بنجاح",
           "success"
         );
@@ -2070,7 +2401,7 @@
   }
 
   /* =======================================================
-     CLEAR ALL DATA
+     CLEAR DATA
   ======================================================= */
 
   function clearAllData() {
@@ -2087,6 +2418,17 @@
         "تأكيد أخير: هل تريد حذف جميع بيانات المنصة؟"
       )
     ) {
+      return;
+    }
+
+    if (
+      typeof STORAGE?.clearAllData !== "function"
+    ) {
+      showToast(
+        "عملية حذف البيانات غير متوفرة",
+        "error"
+      );
+
       return;
     }
 
@@ -2118,9 +2460,21 @@
       AUTH.logout();
     } else {
       STORAGE?.deleteStudent?.();
-    }
 
-    showToast("تم تسجيل الخروج", "success");
+      const loginScreen =
+        getElement("login-screen");
+
+      const mainApp =
+        getElement("main-app");
+
+      if (loginScreen) {
+        loginScreen.style.display = "";
+      }
+
+      if (mainApp) {
+        mainApp.style.display = "none";
+      }
+    }
   }
 
   /* =======================================================
@@ -2138,7 +2492,9 @@
             🚀
           </div>
 
-          <h2>هذه الميزة قيد التطوير</h2>
+          <h2>
+            هذه الميزة قيد التطوير
+          </h2>
 
           <p>
             سيتم إضافة هذه الميزة في التحديث القادم.
@@ -2159,14 +2515,12 @@
   }
 
   /* =======================================================
-     EVENT HANDLER
-     IMPORTANT:
-     Uses ONE delegated listener.
-     Avoids duplicate navigation handlers.
+     ACTION HANDLER
   ======================================================= */
 
   function handleClick(event) {
-    const target = event.target.closest("[data-action]");
+    const target =
+      event.target.closest("[data-action]");
 
     if (!target) return;
 
@@ -2286,10 +2640,13 @@
         event.preventDefault();
 
         if (currentSpecialtyId) {
-          renderSpecialtyDetails(currentSpecialtyId);
+          renderSpecialtyDetails(
+            currentSpecialtyId
+          );
         } else {
           navigateTo("learning");
         }
+
         break;
 
       default:
@@ -2302,9 +2659,15 @@
   ======================================================= */
 
   function bindEvents() {
+    if (eventListenersBound) {
+      return;
+    }
+
+    eventListenersBound = true;
+
     /*
-      Bind ONE delegated click event.
-      No duplicate .nav-item and [data-page] bindings.
+      Single delegated event handler.
+      Avoids duplicate handlers.
     */
 
     document.addEventListener(
@@ -2313,42 +2676,62 @@
     );
 
     /*
-      Sidebar toggle
+      Sidebar button
     */
 
-    const sidebarToggle = getElement("sidebar-toggle");
+    const sidebarToggle =
+      getElement("sidebar-toggle");
 
-    if (sidebarToggle) {
+    if (
+      sidebarToggle &&
+      !sidebarToggle.dataset.medBound
+    ) {
+      sidebarToggle.dataset.medBound = "true";
+
       sidebarToggle.addEventListener(
         "click",
-        toggleSidebar
+        function (event) {
+          event.preventDefault();
+          toggleSidebar();
+        }
       );
     }
 
     /*
-      Theme toggle
+      Theme button
     */
 
-    const themeToggle = getElement("theme-toggle");
+    const themeToggle =
+      getElement("theme-toggle");
 
-    if (themeToggle) {
+    if (
+      themeToggle &&
+      !themeToggle.dataset.medBound
+    ) {
+      themeToggle.dataset.medBound = "true";
+
       themeToggle.addEventListener(
         "click",
-        toggleTheme
+        function (event) {
+          event.preventDefault();
+          toggleTheme();
+        }
       );
     }
 
     /*
-      Modal close button
+      Modal close
     */
 
-    const modalClose = getElement("modal-close");
+    const modalClose =
+      getElement("modal-close");
 
-    if (modalClose) {
-      modalClose.addEventListener(
-        "click",
-        closeModal
-      );
+    if (
+      modalClose &&
+      !modalClose.dataset.medBound
+    ) {
+      modalClose.dataset.medBound = "true";
+
       modalClose.addEventListener(
         "click",
         closeModal
@@ -2356,12 +2739,18 @@
     }
 
     /*
-      Modal overlay click
+      Modal overlay
     */
 
-    const modalOverlay = getElement("modal-overlay");
+    const modalOverlay =
+      getElement("modal-overlay");
 
-    if (modalOverlay) {
+    if (
+      modalOverlay &&
+      !modalOverlay.dataset.medBound
+    ) {
+      modalOverlay.dataset.medBound = "true";
+
       modalOverlay.addEventListener(
         "click",
         function (event) {
@@ -2373,19 +2762,20 @@
     }
 
     /*
-      Backup file input
+      Backup input
     */
 
     document.addEventListener(
       "change",
       function (event) {
         if (
-          event.target &&
-          event.target.id === "backup-file-input"
+          event.target?.id === "backup-file-input"
         ) {
           handleBackupFile(
             event.target.files?.[0]
           );
+
+          event.target.value = "";
         }
       }
     );
@@ -2398,8 +2788,7 @@
       "input",
       function (event) {
         if (
-          event.target &&
-          event.target.id === "library-search"
+          event.target?.id === "library-search"
         ) {
           searchLessons(
             event.target.value,
@@ -2410,7 +2799,7 @@
     );
 
     /*
-      Escape closes modal and sidebar
+      Keyboard Escape
     */
 
     document.addEventListener(
@@ -2425,13 +2814,13 @@
   }
 
   /* =======================================================
-     INITIALIZATION
+     STORAGE CHECK
   ======================================================= */
 
   function initializeStorageCheck() {
     if (!STORAGE) {
       console.error(
-        "MEDStorage is not available. Check script order."
+        "MEDStorage is unavailable."
       );
 
       showToast(
@@ -2443,7 +2832,9 @@
       return false;
     }
 
-    if (!STORAGE.getStudent) {
+    if (
+      typeof STORAGE.getStudent !== "function"
+    ) {
       console.error(
         "MEDStorage.getStudent is missing."
       );
@@ -2454,51 +2845,100 @@
     return true;
   }
 
-  function initializeTheme() {
-    const settings =
-      STORAGE?.getSettings?.() || {};
+  /* =======================================================
+     LOGIN / APPLICATION STATE
+  ======================================================= */
 
-    applyTheme(settings.theme || "dark");
+  function showLoginScreen() {
+    const loginScreen =
+      getElement("login-screen");
+
+    const mainApp =
+      getElement("main-app");
+
+    if (loginScreen) {
+      loginScreen.style.display = "";
+    }
+
+    if (mainApp) {
+      mainApp.style.display = "none";
+    }
   }
+
+  function showMainApplication() {
+    const loginScreen =
+      getElement("login-screen");
+
+    const mainApp =
+      getElement("main-app");
+
+    if (loginScreen) {
+      loginScreen.style.display = "none";
+    }
+
+    if (mainApp) {
+      mainApp.style.display = "";
+    }
+  }
+
+  function startApplication() {
+    showMainApplication();
+
+    if (
+      AUTH &&
+      typeof AUTH.updateStudentUI === "function"
+    ) {
+      AUTH.updateStudentUI(getStudent());
+    }
+
+    navigateTo("dashboard");
+  }
+
+  /* =======================================================
+     INITIALIZATION
+  ======================================================= */
 
   function initializeApplication() {
     if (initialized) {
       return;
     }
 
-    initialized = true;
-
     if (!initializeStorageCheck()) {
       return;
     }
+
+    initialized = true;
 
     initializeTheme();
     bindEvents();
 
     /*
-      Auth initialization is called ONCE.
-      It handles form binding and session restoration.
+      Auth is initialized once only.
     */
 
     if (
       AUTH &&
       typeof AUTH.initialize === "function"
     ) {
-      AUTH.initialize();
+      safeCall(() => AUTH.initialize());
     }
 
     /*
-      After auth initialization, determine initial page.
+      Check current login state.
     */
 
-    if (AUTH?.isLoggedIn?.()) {
-      navigateTo("dashboard");
+    const loggedIn =
+      AUTH?.isLoggedIn?.() ||
+      !!STORAGE?.getStudent?.();
+
+    if (loggedIn) {
+      startApplication();
     } else {
-      renderDashboard();
+      showLoginScreen();
     }
 
     console.log(
-      "Medical Learning Hub initialized."
+      "Medical Learning Hub initialized successfully."
     );
   }
 
@@ -2534,6 +2974,7 @@
     closeModal,
 
     showToast,
+
     toggleTheme,
     toggleSidebar,
     openSidebar,
@@ -2552,6 +2993,10 @@
 
     getCurrentPage() {
       return currentPage;
+    },
+
+    getCurrentSpecialty() {
+      return currentSpecialtyId;
     }
 
   };
