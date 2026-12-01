@@ -2,438 +2,1534 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071b35">
-  <meta name="description" content="Medical Learning Hub - المنصة الطبية التعليمية التفاعلية">
-  <title>Medical Learning Hub | المنصة الطبية التعليمية</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06172b">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="MEDLAB ACADEMY - الأكاديمية الطبية المختبرية">
 
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/responsive.css">
+    <title>MEDLAB ACADEMY | الأكاديمية الطبية المختبرية</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
 </head>
 
 <body>
 
-  <!-- LOADING SCREEN -->
-  <div id="loading-screen" class="loading-screen">
+<!-- =====================================================
+     LOADING SCREEN
+===================================================== -->
+
+<div id="loading-screen" class="loading-screen">
+
     <div class="loading-content">
 
-      <div class="loading-logo">
-        <img
-          src="./assets/images/logo.png"
-          alt="Medical Learning Hub"
-          onerror="this.style.display='none';this.parentElement.innerHTML='ML';"
-        >
-      </div>
+        <div class="loading-logo">
+            <img
+                src="./assets/images/logo.png"
+                alt="MEDLAB ACADEMY"
+                onerror="this.style.display='none';this.parentElement.innerHTML='<span>ML</span>';"
+            >
+        </div>
 
-      <h2>MEDICAL <span>LEARNING</span></h2>
-      <p>المنصة الطبية التعليمية</p>
+        <h2>MEDLAB <span>ACADEMY</span></h2>
 
-      <div class="loading-spinner"></div>
+        <p>الأكاديمية الطبية المختبرية</p>
 
-      <span>جاري تحميل المنصة...</span>
+        <div class="loading-spinner"></div>
+
+        <span>جاري تجهيز الأكاديمية...</span>
+
     </div>
-  </div>
+
+</div>
 
 
-  <!-- LOGIN PAGE -->
-  <section id="login-page" class="login-page hidden">
+<!-- =====================================================
+     LOGIN PAGE
+===================================================== -->
 
-    <!-- Background image -->
-    <div
-      class="login-background"
-      style="background-image:url('./assets/images/home-background.jpg');"
-    ></div>
+<section id="login-page" class="login-page hidden">
+
+    <div class="login-background"></div>
 
     <div class="login-container">
 
-      <!-- BRAND -->
-      <div class="login-brand">
+        <!-- Login Brand -->
+        <div class="login-brand">
 
-        <div class="brand-logo">
-          <img
-            src="./assets/images/logo.png"
-            alt="Medical Learning Hub Logo"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
-          >
+            <div class="brand-logo">
 
-          <div class="logo-fallback" style="display:none">
-            <span>ML</span>
-          </div>
+                <img
+                    src="./assets/images/logo.png"
+                    alt="MEDLAB ACADEMY"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                >
+
+                <div class="logo-fallback" style="display:none">
+                    <span>ML</span>
+                </div>
+
+            </div>
+
+            <h1>
+                MEDLAB
+                <span>ACADEMY</span>
+            </h1>
+
+            <h2>الأكاديمية الطبية المختبرية</h2>
+
+            <p class="login-subtitle">
+                منصة تعليمية وتدريبية تفاعلية متكاملة
+                <br>
+                في علوم المختبرات الطبية
+            </p>
+
         </div>
 
-        <h1>MEDICAL <span>LEARNING</span></h1>
-        <h2>المنصة الطبية التعليمية</h2>
 
-        <p class="login-subtitle">
-          منصة تعليمية طبية تفاعلية
-        </p>
+        <!-- Login Card -->
+        <div class="login-card">
 
-      </div>
+            <div class="login-card-header">
+
+                <div class="login-icon">✦</div>
+
+                <h2>مرحباً بك</h2>
+
+                <p>سجل دخولك للبدء بالتعلم</p>
+
+            </div>
 
 
-      <!-- LOGIN CARD -->
-      <div class="login-card">
+            <form id="login-form">
 
-        <div class="login-card-header">
-          <div class="login-icon">✦</div>
-          <h2>مرحباً بك</h2>
-          <p>سجل دخولك للبدء بالتعلم</p>
+                <div class="form-group">
+
+                    <label for="student-name">
+                        اسم الطالب
+                    </label>
+
+                    <input
+                        type="text"
+                        id="student-name"
+                        name="studentName"
+                        placeholder="أدخل اسمك"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="student-code">
+                        رمز الدخول
+                    </label>
+
+                    <input
+                        type="text"
+                        id="student-code"
+                        name="studentCode"
+                        placeholder="أدخل رمز الدخول"
+                        autocomplete="off"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="login-button"
+                    class="primary-button login-button"
+                >
+
+                    <span>دخول إلى الأكاديمية</span>
+
+                    <span class="button-arrow">←</span>
+
+                </button>
+
+            </form>
+
+
+            <div class="login-footer">
+
+                <span class="footer-shield">✧</span>
+
+                <span>
+                    بيئة تعليمية طبية متكاملة
+                </span>
+
+            </div>
+
         </div>
 
-        <form id="login-form">
 
-          <div class="form-group">
-            <label for="student-name">اسم الطالب</label>
+        <!-- Login Features -->
+        <div class="login-features">
 
-            <input
-              type="text"
-              id="student-name"
-              name="studentName"
-              placeholder="أدخل اسمك"
-              autocomplete="name"
-              required
-            >
-          </div>
+            <div class="login-feature">
+                <span>📚</span>
+                <p>التعلم النظري</p>
+            </div>
 
-          <div class="form-group">
-            <label for="student-code">رمز الدخول</label>
+            <div class="login-feature">
+                <span>🧪</span>
+                <p>التدريب العملي</p>
+            </div>
 
-            <input
-              type="text"
-              id="student-code"
-              name="studentCode"
-              placeholder="أدخل رمز الدخول"
-              autocomplete="off"
-              required
-            >
-          </div>
+            <div class="login-feature">
+                <span>🔬</span>
+                <p>المحاكاة</p>
+            </div>
 
-          <button
-            type="submit"
-            id="login-button"
-            class="primary-button login-button"
-          >
-            <span>دخول إلى المنصة</span>
-            <span class="button-arrow">←</span>
-          </button>
+            <div class="login-feature">
+                <span>📝</span>
+                <p>الاختبارات</p>
+            </div>
 
-        </form>
-
-        <div class="login-footer">
-          <span class="footer-shield">✧</span>
-          <span>بيئة تعليمية طبية متكاملة</span>
         </div>
 
-      </div>
 
+        <div class="login-bottom">
 
-      <!-- FEATURES -->
-      <div class="login-features">
+            MEDLAB ACADEMY
 
-        <div class="login-feature">
-          <span>📚</span>
-          <p>التعلم</p>
+            <span>© 2026</span>
+
         </div>
-
-        <div class="login-feature">
-          <span>🧪</span>
-          <p>المحاكاة</p>
-        </div>
-
-        <div class="login-feature">
-          <span>📝</span>
-          <p>الاختبارات</p>
-        </div>
-
-        <div class="login-feature">
-          <span>🧬</span>
-          <p>التطبيق العملي</p>
-        </div>
-
-      </div>
-
-
-      <div class="login-bottom">
-        MEDICAL LEARNING HUB
-        <span>© 2026</span>
-      </div>
 
     </div>
 
-  </section>
+</section>
 
 
-  <!-- MAIN APPLICATION -->
-  <div id="main-app" class="main-app hidden">
+<!-- =====================================================
+     MAIN APPLICATION
+===================================================== -->
+
+<div id="main-app" class="main-app hidden">
 
     <div id="sidebar-overlay" class="sidebar-overlay"></div>
 
 
-    <!-- SIDEBAR -->
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
     <aside id="sidebar" class="sidebar">
 
-      <div class="sidebar-header">
 
-        <div class="sidebar-brand">
+        <!-- Sidebar Brand -->
+        <div class="sidebar-header">
 
-          <div class="sidebar-logo">
+            <div class="sidebar-brand">
 
-            <img
-              src="./assets/images/logo.png"
-              alt="Medical Learning Logo"
-              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                <div class="sidebar-logo">
+
+                    <img
+                        src="./assets/images/logo.png"
+                        alt="MEDLAB ACADEMY"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                    >
+
+                    <span
+                        class="sidebar-logo-fallback"
+                        style="display:none"
+                    >
+                        ML
+                    </span>
+
+                </div>
+
+
+                <div class="sidebar-brand-text">
+
+                    <strong>
+                        MEDLAB
+                        <span>ACADEMY</span>
+                    </strong>
+
+                    <small>
+                        الأكاديمية الطبية المختبرية
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="sidebar-close"
+                class="sidebar-close"
+                type="button"
+                aria-label="إغلاق القائمة"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- Student Information -->
+        <div class="sidebar-student">
+
+            <div class="student-avatar">
+
+                <span id="student-avatar">ST</span>
+
+            </div>
+
+
+            <div class="student-info">
+
+                <strong id="sidebar-student-name">
+                    الطالب
+                </strong>
+
+                <small>
+                    Student Account
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+
+
+            <!-- Main -->
+            <div class="nav-section-title">
+                الرئيسية
+            </div>
+
+
+            <button
+                class="nav-item active"
+                data-page="dashboard"
+                type="button"
             >
 
-            <span class="sidebar-logo-fallback" style="display:none">
-              ML
-            </span>
+                <span class="nav-icon">⌂</span>
 
-          </div>
+                <span class="nav-label">
+                    الصفحة الرئيسية
+                </span>
 
-          <div class="sidebar-brand-text">
-            <strong>MEDICAL LEARNING</strong>
-            <small>المنصة الطبية التعليمية</small>
-          </div>
+            </button>
+
+
+            <!-- Learning -->
+            <div class="nav-section-title">
+                التعلم
+            </div>
+
+
+            <button
+                class="nav-item"
+                data-page="learning"
+                type="button"
+            >
+
+                <span class="nav-icon">🎓</span>
+
+                <span class="nav-label">
+                    المسار التعليمي
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="specialties"
+                type="button"
+            >
+
+                <span class="nav-icon">🧪</span>
+
+                <span class="nav-label">
+                    التخصصات المختبرية
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="learning"
+                type="button"
+            >
+
+                <span class="nav-icon">📚</span>
+
+                <span class="nav-label">
+                    الدروس والمحاضرات
+                </span>
+
+            </button>
+
+
+            <!-- Practical -->
+            <div class="nav-section-title">
+                التدريب العملي
+            </div>
+
+
+            <button
+                class="nav-item"
+                data-page="practical"
+                type="button"
+            >
+
+                <span class="nav-icon">🧪</span>
+
+                <span class="nav-label">
+                    المختبر الافتراضي
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="interactive"
+                type="button"
+            >
+
+                <span class="nav-icon">🔬</span>
+
+                <span class="nav-label">
+                    المجهر الافتراضي
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="interactive"
+                type="button"
+            >
+
+                <span class="nav-icon">🖥️</span>
+
+                <span class="nav-label">
+                    محاكاة الأجهزة
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="interactive"
+                type="button"
+            >
+
+                <span class="nav-icon">🩺</span>
+
+                <span class="nav-label">
+                    الحالات السريرية
+                </span>
+
+            </button>
+
+
+            <!-- Assessment -->
+            <div class="nav-section-title">
+                التقييم
+            </div>
+
+
+            <button
+                class="nav-item"
+                data-page="exams"
+                type="button"
+            >
+
+                <span class="nav-icon">📝</span>
+
+                <span class="nav-label">
+                    الاختبارات والتقييم
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="exams"
+                type="button"
+            >
+
+                <span class="nav-icon">🏆</span>
+
+                <span class="nav-label">
+                    الشهادات والإنجازات
+                </span>
+
+            </button>
+
+
+            <!-- Library -->
+            <div class="nav-section-title">
+                المكتبة العلمية
+            </div>
+
+
+            <button
+                class="nav-item"
+                data-page="library"
+                type="button"
+            >
+
+                <span class="nav-icon">📖</span>
+
+                <span class="nav-label">
+                    المكتبة التعليمية
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="library"
+                type="button"
+            >
+
+                <span class="nav-icon">🧬</span>
+
+                <span class="nav-label">
+                    الصور والمراجع
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="library"
+                type="button"
+            >
+
+                <span class="nav-icon">📚</span>
+
+                <span class="nav-label">
+                    المصطلحات الطبية
+                </span>
+
+            </button>
+
+
+            <!-- Personal -->
+            <div class="nav-section-title">
+                حساب الطالب
+            </div>
+
+
+            <button
+                class="nav-item"
+                data-page="favorites"
+                type="button"
+            >
+
+                <span class="nav-icon">⭐</span>
+
+                <span class="nav-label">
+                    المفضلة
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="notes"
+                type="button"
+            >
+
+                <span class="nav-icon">📝</span>
+
+                <span class="nav-label">
+                    الملاحظات
+                </span>
+
+            </button>
+
+
+            <!-- Management -->
+            <div class="nav-section-title">
+                إدارة الأكاديمية
+            </div>
+
+
+            <button
+                class="nav-item"
+                data-page="admin"
+                type="button"
+            >
+
+                <span class="nav-icon">⚙️</span>
+
+                <span class="nav-label">
+                    إدارة المحتوى
+                </span>
+
+            </button>
+
+
+            <button
+                class="nav-item"
+                data-page="settings"
+                type="button"
+            >
+
+                <span class="nav-icon">🔧</span>
+
+                <span class="nav-label">
+                    الإعدادات
+                </span>
+
+            </button>
+
+
+        </nav>
+
+
+        <!-- Sidebar Bottom -->
+        <div class="sidebar-bottom">
+
+
+            <button
+                class="sidebar-logout"
+                type="button"
+                onclick="MEDApp.logout()"
+            >
+
+                <span>↪</span>
+
+                <span>
+                    تسجيل الخروج
+                </span>
+
+            </button>
+
+
+            <div class="sidebar-version">
+
+                MEDLAB ACADEMY
+
+                <small>
+                    Medical Learning Platform
+                </small>
+
+            </div>
 
         </div>
-
-        <button
-          id="sidebar-close"
-          class="sidebar-close"
-          type="button"
-          aria-label="إغلاق القائمة"
-        >
-          ×
-        </button>
-
-      </div>
-
-
-      <!-- STUDENT -->
-      <div class="sidebar-student">
-
-        <div class="student-avatar">
-          <span>👨‍🎓</span>
-        </div>
-
-        <div class="student-info">
-          <strong id="sidebar-student-name">الطالب</strong>
-          <small>Student Account</small>
-        </div>
-
-      </div>
-
-
-      <!-- NAVIGATION -->
-      <nav class="sidebar-nav">
-
-        <div class="nav-section-title">الرئيسية</div>
-
-        <button class="nav-item active" data-page="dashboard">
-          <span class="nav-icon">⌂</span>
-          <span class="nav-label">لوحة التحكم</span>
-        </button>
-
-
-        <div class="nav-section-title">التعلم</div>
-
-        <button class="nav-item" data-page="specialties">
-          <span class="nav-icon">🏥</span>
-          <span class="nav-label">التخصصات الطبية</span>
-        </button>
-
-        <button class="nav-item" data-page="learning">
-          <span class="nav-icon">📚</span>
-          <span class="nav-label">المواد والدروس</span>
-        </button>
-
-        <button class="nav-item" data-page="practical">
-          <span class="nav-icon">🧪</span>
-          <span class="nav-label">التطبيق العملي</span>
-        </button>
-
-        <button class="nav-item" data-page="interactive">
-          <span class="nav-icon">🧬</span>
-          <span class="nav-label">التعلم التفاعلي</span>
-        </button>
-
-
-        <div class="nav-section-title">التقييم</div>
-
-        <button class="nav-item" data-page="exams">
-          <span class="nav-icon">📝</span>
-          <span class="nav-label">الاختبارات</span>
-        </button>
-
-
-        <div class="nav-section-title">مكتبتك</div>
-
-        <button class="nav-item" data-page="library">
-          <span class="nav-icon">📖</span>
-          <span class="nav-label">المكتبة التعليمية</span>
-        </button>
-
-        <button class="nav-item" data-page="favorites">
-          <span class="nav-icon">⭐</span>
-          <span class="nav-label">المفضلة</span>
-        </button>
-
-        <button class="nav-item" data-page="notes">
-          <span class="nav-icon">📒</span>
-          <span class="nav-label">ملاحظاتي</span>
-        </button>
-
-
-        <div class="nav-section-title">إدارة المنصة</div>
-
-        <button class="nav-item" data-page="admin">
-          <span class="nav-icon">⚙️</span>
-          <span class="nav-label">إدارة المحتوى</span>
-        </button>
-
-        <button class="nav-item" data-page="settings">
-          <span class="nav-icon">🔧</span>
-          <span class="nav-label">الإعدادات</span>
-        </button>
-
-      </nav>
-
-
-      <!-- SIDEBAR BOTTOM -->
-      <div class="sidebar-bottom">
-
-        <button
-          class="sidebar-logout"
-          type="button"
-          onclick="MEDApp.logout()"
-        >
-          <span>↪</span>
-          <span>تسجيل الخروج</span>
-        </button>
-
-        <div class="sidebar-version">
-          MEDICAL LEARNING HUB
-          <small>Version 1.0</small>
-        </div>
-
-      </div>
 
     </aside>
 
 
-    <!-- MAIN CONTENT -->
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================== -->
+
     <main class="main-content">
 
-      <!-- TOPBAR -->
-      <header class="topbar">
 
-        <div class="topbar-left">
+        <!-- TOPBAR -->
+        <header class="topbar">
 
-          <button
-            id="sidebar-toggle"
-            class="sidebar-toggle"
+
+            <div class="topbar-left">
+
+
+                <button
+                    id="sidebar-toggle"
+                    class="sidebar-toggle"
+                    type="button"
+                    aria-label="فتح القائمة"
+                >
+                    ☰
+                </button>
+
+
+                <div class="topbar-title">
+
+                    <h1 id="current-page-title">
+                        الصفحة الرئيسية
+                    </h1>
+
+                    <p>
+                        أهلاً بك في الأكاديمية الطبية المختبرية
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Search -->
+            <div class="topbar-search">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="search"
+                    placeholder="ابحث عن درس، تحليل، مرض أو جهاز..."
+                    aria-label="بحث"
+                >
+
+            </div>
+
+
+
+            <!-- Actions -->
+            <div class="topbar-actions">
+
+
+                <button
+                    class="language-button"
+                    type="button"
+                >
+
+                    <span>العربية</span>
+
+                    <span>🌐</span>
+
+                </button>
+
+
+                <button
+                    id="theme-toggle"
+                    class="topbar-icon-button"
+                    type="button"
+                    aria-label="تغيير المظهر"
+                >
+                    ☀
+                </button>
+
+
+                <button
+                    class="topbar-icon-button notification-button"
+                    type="button"
+                    aria-label="الإشعارات"
+                >
+
+                    ♢
+
+                    <span class="notification-dot"></span>
+
+                </button>
+
+
+                <div class="topbar-student">
+
+
+                    <div class="topbar-student-info">
+
+                        <strong id="student-display-name">
+                            الطالب
+                        </strong>
+
+                        <small>
+                            طالب الأكاديمية
+                        </small>
+
+                    </div>
+
+
+                    <div class="topbar-avatar">
+
+                        <span id="topbar-avatar">
+                            ST
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             PAGE CONTENT
+        ================================================== -->
+
+        <div
+            id="page-container"
+            class="page-container"
+        >
+
+
+            <!-- Default Dashboard -->
+            <section class="dashboard-page">
+
+
+                <!-- HERO -->
+                <section class="dashboard-hero">
+
+
+                    <div class="hero-content">
+
+
+                        <div class="hero-brand">
+
+                            <div class="hero-logo">
+                                🧬
+                            </div>
+
+
+                            <div>
+
+                                <h2>
+                                    MEDLAB
+                                    <span>ACADEMY</span>
+                                </h2>
+
+                                <h3>
+                                    الأكاديمية الطبية المختبرية
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+
+                        <p class="hero-description">
+                            منصة تعليمية وتدريبية تفاعلية متكاملة
+                            في علوم المختبرات الطبية
+                        </p>
+
+
+                        <div class="hero-tagline">
+
+                            <span>LEARN</span>
+
+                            <span>•</span>
+
+                            <span>EXPLORE</span>
+
+                            <span>•</span>
+
+                            <span>SIMULATE</span>
+
+                            <span>•</span>
+
+                            <span>DIAGNOSE</span>
+
+                        </div>
+
+
+                        <div class="hero-buttons">
+
+
+                            <button
+                                class="hero-primary-button"
+                                type="button"
+                                data-page="learning"
+                            >
+
+                                ابدأ رحلتك التعليمية
+
+                                <span>🚀</span>
+
+                            </button>
+
+
+                            <button
+                                class="hero-secondary-button"
+                                type="button"
+                                data-page="practical"
+                            >
+
+                                دخول المختبر الافتراضي
+
+                                <span>🧪</span>
+
+                            </button>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-visual">
+
+                        <img
+                            src="./assets/images/hero-laboratory.jpg"
+                            alt="Medical laboratory"
+                            onerror="this.style.display='none';"
+                        >
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- QUICK ACCESS -->
+                <section class="quick-access-grid">
+
+
+                    <button
+                        class="quick-access-card"
+                        data-page="library"
+                        type="button"
+                    >
+
+                        <span class="quick-access-icon">
+                            📜
+                        </span>
+
+                        <strong>
+                            الشهادات
+                        </strong>
+
+                    </button>
+
+
+                    <button
+                        class="quick-access-card"
+                        data-page="exams"
+                        type="button"
+                    >
+
+                        <span class="quick-access-icon">
+                            📝
+                        </span>
+
+                        <strong>
+                            الاختبارات
+                        </strong>
+
+                    </button>
+
+
+                    <button
+                        class="quick-access-card"
+                        data-page="interactive"
+                        type="button"
+                    >
+
+                        <span class="quick-access-icon">
+                            🔬
+                        </span>
+
+                        <strong>
+                            المجهر الافتراضي
+                        </strong>
+
+                    </button>
+
+
+                    <button
+                        class="quick-access-card"
+                        data-page="interactive"
+                        type="button"
+                    >
+
+                        <span class="quick-access-icon">
+                            🖥️
+                        </span>
+
+                        <strong>
+                            محاكاة الأجهزة
+                        </strong>
+
+                    </button>
+
+
+                    <button
+                        class="quick-access-card"
+                        data-page="practical"
+                        type="button"
+                    >
+
+                        <span class="quick-access-icon">
+                            🧪
+                        </span>
+
+                        <strong>
+                            تدريب عملي
+                        </strong>
+
+                    </button>
+
+
+                    <button
+                        class="quick-access-card"
+                        data-page="learning"
+                        type="button"
+                    >
+
+                        <span class="quick-access-icon">
+                            🎓
+                        </span>
+
+                        <strong>
+                            تعلم نظري
+                        </strong>
+
+                    </button>
+
+
+                </section>
+
+
+
+                <!-- DASHBOARD LAYOUT -->
+                <section class="dashboard-main-layout">
+
+
+                    <!-- STUDENT PROGRESS -->
+                    <aside class="student-progress-panel">
+
+
+                        <div class="panel-header">
+
+                            <h3>
+                                لوحة تقدم الطالب
+                            </h3>
+
+                            <span>📊</span>
+
+                        </div>
+
+
+                        <div class="progress-circle-container">
+
+                            <div class="progress-circle">
+
+                                <div class="progress-circle-inner">
+
+                                    <strong id="student-progress-percent">
+                                        0%
+                                    </strong>
+
+                                    <small>
+                                        نسبة الإنجاز
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="progress-stat">
+
+                            <span>
+                                الدروس المكتملة
+                            </span>
+
+                            <strong id="completed-lessons-count">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="progress-stat">
+
+                            <span>
+                                الاختبارات
+                            </span>
+
+                            <strong id="completed-exams-count">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="progress-stat">
+
+                            <span>
+                                المحاكاة العملية
+                            </span>
+
+                            <strong id="completed-practical-count">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="progress-stat">
+
+                            <span>
+                                النقاط
+                            </span>
+
+                            <strong id="student-points">
+                                0 XP
+                            </strong>
+
+                        </div>
+
+
+                        <div class="student-level">
+
+                            <span>🏅</span>
+
+                            <div>
+
+                                <strong>
+                                    المستوى الحالي
+                                </strong>
+
+                                <small id="student-level-name">
+                                    مبتدئ
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                    </aside>
+
+
+
+                    <!-- SPECIALTIES -->
+                    <section class="dashboard-section specialties-dashboard">
+
+
+                        <div class="section-header">
+
+                            <div>
+
+                                <h2>
+                                    التخصصات الطبية المختبرية
+                                    <span>🧪</span>
+                                </h2>
+
+                                <p>
+                                    استكشف التخصصات وابدأ التعلم
+                                </p>
+
+                            </div>
+
+
+                            <button
+                                class="section-view-all"
+                                type="button"
+                                data-page="specialties"
+                            >
+                                عرض الكل ←
+                            </button>
+
+                        </div>
+
+
+                        <div
+                            id="dashboard-specialties"
+                            class="specialties-grid"
+                        >
+
+                            <!-- Rendered by JavaScript -->
+
+                        </div>
+
+
+                    </section>
+
+                </section>
+
+
+
+                <!-- EDUCATIONAL LIBRARY -->
+                <section class="dashboard-section library-dashboard">
+
+
+                    <div class="section-header">
+
+                        <div>
+
+                            <h2>
+                                المكتبات العلمية
+                                <span>📚</span>
+                            </h2>
+
+                            <p>
+                                مصادر علمية ومراجع تعليمية
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            class="section-view-all"
+                            type="button"
+                            data-page="library"
+                        >
+                            عرض الكل ←
+                        </button>
+
+                    </div>
+
+
+                    <div class="library-grid">
+
+
+                        <button
+                            class="library-card"
+                            data-page="library"
+                            type="button"
+                        >
+
+                            <div class="library-card-image">
+                                🧪
+                            </div>
+
+                            <strong>
+                                مكتبة التحاليل
+                            </strong>
+
+                        </button>
+
+
+                        <button
+                            class="library-card"
+                            data-page="library"
+                            type="button"
+                        >
+
+                            <div class="library-card-image">
+                                🩺
+                            </div>
+
+                            <strong>
+                                مكتبة الأمراض
+                            </strong>
+
+                        </button>
+
+
+                        <button
+                            class="library-card"
+                            data-page="library"
+                            type="button"
+                        >
+
+                            <div class="library-card-image">
+                                🔬
+                            </div>
+
+                            <strong>
+                                المجهر والصور
+                            </strong>
+
+                        </button>
+
+
+                        <button
+                            class="library-card"
+                            data-page="library"
+                            type="button"
+                        >
+
+                            <div class="library-card-image">
+                                🖥️
+                            </div>
+
+                            <strong>
+                                مكتبة الأجهزة
+                            </strong>
+
+                        </button>
+
+
+                        <button
+                            class="library-card"
+                            data-page="library"
             type="button"
-            aria-label="فتح القائمة"
-          >
-            ☰
-          </button>
+                        >
 
-          <div class="topbar-title">
-            <h1 id="current-page-title">لوحة التحكم</h1>
-            <p>مرحباً بك في منصة التعلم الطبي</p>
-          </div>
+                            <div class="library-card-image">
+                                🏥
+                            </div>
+
+                            <strong>
+                                الحالات السريرية
+                            </strong>
+
+                        </button>
+
+
+                        <button
+                            class="library-card"
+                            data-page="library"
+                            type="button"
+                        >
+
+                            <div class="library-card-image">
+                                📘
+                            </div>
+
+                            <strong>
+                                المصطلحات الطبية
+                            </strong>
+
+                        </button>
+
+
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- INTERACTIVE LEARNING -->
+                <section class="dashboard-section interactive-dashboard">
+
+
+                    <div class="section-header">
+
+                        <div>
+
+                            <h2>
+                                التعلم التفاعلي
+                                <span>💻</span>
+                            </h2>
+
+                            <p>
+                                تعلم من خلال التجربة والمحاكاة
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="interactive-grid">
+
+
+                        <button
+                            class="interactive-card"
+                            data-page="exams"
+                            type="button"
+                        >
+
+                            <div class="interactive-image">
+                                📝
+                            </div>
+
+                            <strong>
+                                الاختبارات والشهادات
+                            </strong>
+
+                        </button>
+
+
+                        <button
+                            class="interactive-card"
+                            data-page="interactive"
+                            type="button"
+                        >
+
+                            <div class="interactive-image">
+                                🔬
+                            </div>
+
+                            <strong>
+                                المجهر الافتراضي
+                            </strong>
+
+                        </button>
+
+
+                        <button
+                            class="interactive-card"
+                            data-page="interactive"
+                            type="button"
+                        >
+
+                            <div class="interactive-image">
+                                🖥️
+                            </div>
+
+                            <strong>
+                                محاكاة الأجهزة
+                            </strong>
+
+                        </button>
+
+
+                        <button
+                            class="interactive-card"
+                            data-page="interactive"
+                            type="button"
+                        >
+
+                            <div class="interactive-image">
+                                🩺
+                            </div>
+
+                            <strong>
+                                الحالات السريرية
+                            </strong>
+
+                        </button>
+
+
+                        <button
+                            class="interactive-card"
+                            data-page="practical"
+                            type="button"
+                        >
+
+                            <div class="interactive-image">
+                                🧪
+                            </div>
+
+                            <strong>
+                                المختبر الافتراضي
+                            </strong>
+
+                        </button>
+
+
+                    </div>
+
+
+                </section>
+
+
+            </section>
 
         </div>
 
 
-        <div class="topbar-actions">
 
-          <button
-            id="theme-toggle"
-            class="topbar-icon-button"
-            type="button"
-            aria-label="تغيير المظهر"
-          >
-            ☀
-          </button>
+        <!-- FOOTER -->
+        <footer class="main-footer">
 
-          <button
-            class="topbar-icon-button notification-button"
-            type="button"
-            aria-label="الإشعارات"
-          >
-            ♢
-            <span class="notification-dot"></span>
-          </button>
+            <div>
+                MEDLAB ACADEMY
+            </div>
 
-          <div class="topbar-avatar">
-            👨‍🎓
-          </div>
+            <div>
+                الأكاديمية الطبية المختبرية
+            </div>
 
-        </div>
+            <small>
+                © 2026
+            </small>
 
-      </header>
+        </footer>
 
-
-      <!-- PAGE CONTENT -->
-      <div id="page-container" class="page-container"></div>
-
-
-      <!-- FOOTER -->
-      <footer class="main-footer">
-        <div>MEDICAL LEARNING HUB</div>
-        <div>المنصة الطبية التعليمية</div>
-      </footer>
 
     </main>
 
-  </div>
+</div>
 
 
-  <!-- MODAL -->
-  <div id="modal-overlay" class="modal-overlay hidden">
 
-    <div id="modal-container" class="modal-container">
+<!-- =====================================================
+     MODAL
+===================================================== -->
 
-      <div class="modal-header">
-        <h2 id="modal-title">عنوان النافذة</h2>
+<div
+    id="modal-overlay"
+    class="modal-overlay hidden"
+>
 
-        <button
-          id="modal-close"
-          class="modal-close"
-          type="button"
-          aria-label="إغلاق"
-        >
-          ×
-        </button>
-      </div>
 
-      <div id="modal-content" class="modal-content"></div>
-      <div id="modal-footer" class="modal-footer"></div>
+    <div
+        id="modal-container"
+        class="modal-container"
+    >
+
+
+        <div class="modal-header">
+
+            <h2 id="modal-title">
+                عنوان النافذة
+            </h2>
+
+
+            <button
+                id="modal-close"
+                class="modal-close"
+                type="button"
+                aria-label="إغلاق"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div
+            id="modal-content"
+            class="modal-content"
+        ></div>
+
+
+        <div
+            id="modal-footer"
+            class="modal-footer"
+        ></div>
+
 
     </div>
 
-  </div>
+</div>
 
 
-  <!-- TOAST -->
-  <div id="toast-container" class="toast-container"></div>
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+    id="toast-container"
+    class="toast-container"
+></div>
 
 
-  <!-- JAVASCRIPT -->
-  <script src="./js/storage.js"></script>
-  <script src="./js/auth.js"></script>
-  <script src="./js/navigation.js"></script>
-  <script src="./js/specialties.js"></script>
-  <script src="./js/lessons.js"></script>
-  <script src="./js/exams.js"></script>
-  <script src="./js/admin.js"></script>
-  <script src="./js/app.js"></script>
+
+<!-- =====================================================
+     JAVASCRIPT FILES
+===================================================== -->
+
+<script src="./js/storage.js"></script>
+<script src="./js/auth.js"></script>
+<script src="./js/navigation.js"></script>
+<script src="./js/specialties.js"></script>
+<script src="./js/lessons.js"></script>
+<script src="./js/exams.js"></script>
+<script src="./js/admin.js"></script>
+<script src="./js/app.js"></script>
+
 
 </body>
 </html>
