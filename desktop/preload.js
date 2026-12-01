@@ -1,15 +1,44 @@
+/* =========================================================
+   MEDICAL LEARNING HUB
+   ELECTRON PRELOAD
+   File: desktop/preload.js
+========================================================= */
+
+"use strict";
 
 const { contextBridge } = require("electron");
 
+/* =========================================================
+   SAFE API BRIDGE
+========================================================= */
+
 contextBridge.exposeInMainWorld("MEDDesktop", {
-  platform: "desktop",
 
-  // معرفة أن التطبيق يعمل على الكمبيوتر
-  isDesktop: true,
+    /* Application information */
+    getAppInfo: function () {
 
-  // معلومات التطبيق
-  appName: "Medical Learning Hub",
+        return {
+            name: "Medical Learning Hub",
+            version: "1.0.0",
+            platform: process.platform,
+            desktop: true
+        };
 
-  // إصدار المنصة
-  version: "1.0.0"
+    },
+
+    /* Platform detection */
+    isDesktop: true,
+
+    /* Current operating system */
+    platform: process.platform,
+
+    /* Application version */
+    version: "1.0.0"
+
 });
+
+/* =========================================================
+   INITIALIZATION
+========================================================= */
+
+console.log("MEDDesktop Preload initialized");
