@@ -1,9 +1,11 @@
-
 /* =========================================================
    MEDICAL LEARNING HUB
-   AUTHENTICATION & STUDENT SESSION
+   AUTHENTICATION SYSTEM
    File: www/js/auth.js
-   ========================================================= */
+
+   Routine Local Login
+   No external database required
+========================================================= */
 
 (function () {
   "use strict";
@@ -11,6 +13,7 @@
   const STORAGE = window.MEDStorage;
 
   let currentStudent = null;
+  let initialized = false;
 
   /* =======================================================
      HELPERS
@@ -20,217 +23,413 @@
     return document.getElementById(id);
   }
 
+  function findElement(ids) {
+    for (const id of ids) {
+      const element = getElement(id);
+
+      if (element) {
+        return element;
+      }
+    }
+
+    return null;
+  }
+
+  function getNameInput() {
+    return findElement([
+      "student-name",
+      "studentName",
+      "login-name",
+      "name",
+      "student-name-input"
+    ]);
+  }
+
+  function getCodeInput() {
+    return findElement([
+      "student-code",
+      "studentCode",
+      "login-code",
+      "code",
+      "student-code-input"
+    ]);
+  }
+
+  function getLoginForm() {
+    return findElement([
+      "login-form",
+      "student-login-form",
+      "loginForm"
+    ]);
+  }
+
+  function showLoginScreen() {
+    const loginScreen = findElement([
+      "login-screen",
+      "login-page",
+      "login-container"
+    ]);
+
+    const mainApp = findElement([
+      "main-app",
+      "app-container",
+      "main-container"
+    ]);
+
+    if (loginScreen) {
+      loginScreen.style.display = "";
+      loginScreen.classList.remove("hidden");
+      loginScreen.classList.add("active");
+    }
+
+    if (mainApp) {
+      mainApp.style.display = "none";
+      mainApp.classList.add("hidden");
+    }
+
+    document.body.classList.add("logged-out");
+    document.body.classList.remove("logged-in");
+  }
+
+  function showMainApplication() {
+    const loginScreen = findElement([
+      "login-screen",
+      "login-page",
+      "login-container"
+    ]);
+
+    const mainApp = findElement([
+      "main-app",
+      "app-container",
+      "main-container"
+    ]);
+
+    if (loginScreen) {
+      loginScreen.style.display = "none";
+      loginScreen.classList.add("hidden");
+      loginScreen.classList.remove("active");
+    }
+
+    if (mainApp) {
+      mainApp.style.display = "";
+      mainApp.classList.remove("hidden");
+    }
+
+    document.body.classList.remove("logged-out");
+    document.body.classList.add("logged-in");
+  }
+
   function showMessage(message, type = "error") {
     if (
       window.MEDApp &&
       typeof window.MEDApp.showToast === "function"
     ) {
       window.MEDApp.showToast(message, type);
-    } else {
-      alert(message);
-    }
-  }
-
-  function getSavedStudent() {
-    if (
-      STORAGE &&
-      typeof STORAGE.getStudent === "function"
-    ) {
-      return STORAGE.getStudent();
+      return;
     }
 
-    return null;
+    alert(message);
   }
 
-  function generateStudentID() {
-    if (
-      STORAGE &&
-      typeof STORAGE.createID === "function"
-    ) {
-      return STORAGE.createID("student");
+  function getInitials(name) {
+    const value = String(name || "").trim();
+
+    if (!value) {
+      return "ط";
     }
 
-    return "student_" + Date.now();
-  }
+    const parts = value.split(/\s+/);
 
-  function safeName(name) {
-    return String(name || "").trim();
-  }
+    if (parts.length === 1) {
+      return parts[0].substring(0, 2);
+    }
 
-  function safeCode(code) {
-    return String(code || "").trim();
+    return parts
+      .slice(0, 2)
+      .map(part => part.charAt(0))
+      .join("");
   }
 
   /* =======================================================
      STUDENT UI
   ======================================================= */
 
-  function getInitials(name) {
-    if (!name) return "ST";
-
-    const words = String(name).trim().split(/\s+/);
-
-    if (words.length === 1) {
-      return words[0].substring(0, 2).toUpperCase();
-    }
-
-    return (
-      words[0].charAt(0) +
-      words[words.length - 1].charAt(0)
-    ).toUpperCase();
-  }
-
   function updateStudentUI(student) {
     if (!student) return;
 
-    const name = student.name || "Student";
-    const initials = getInitials(name);
+    const studentName =
+      student.name || "الطالب";
 
-    const elements = [
-      "student-avatar",
-      "topbar-avatar",
-      "user-avatar"
-    ];
-
-    elements.forEach(id => {
-      const element = getElement(id);
-
-      if (element) {
-        element.textContent = initials;
-      }
-    });
+    const initials =
+      student.avatar || getInitials(studentName);
 
     const nameElements = [
       "student-display-name",
       "welcome-student-name",
-      "sidebar-student-name",
-      "student-name-display",
-      "user-name"
+      "topbar-student-name",
+      "student-name-display"
     ];
 
     nameElements.forEach(id => {
       const element = getElement(id);
 
       if (element) {
-        element.textContent = name;
+        element.textContent = studentName;
       }
     });
 
-    document
-      .querySelectorAll("[data-student-name]")
-      .forEach(element => {
-        element.textContent = name;
-      });
+    const avatarElements = [
+      "student-avatar",
+      "topbar-avatar",
+      "student-profile-avatar"
+    ];
 
-    document
-      .querySelectorAll("[data-student-avatar]")
-      .forEach(element => {
+    avatarElements.forEach(id => {
+      const element = getElement(id);
+
+      if (element) {
         element.textContent = initials;
-      });
+      }
+    });
+
+    const roleElement = getElement("student-role");
+
+    if (roleElement) {
+      roleElement.textContent =
+        student.role === "admin"
+          ? "مدير المنصة"
+          : "طالب";
+    }
   }
 
   /* =======================================================
      LOGIN
   ======================================================= */
 
-  function login(name, code) {
-    name = safeName(name);
-    code = safeCode(code);
-
-    if (!name) {
-      showMessage("يرجى إدخال اسم الطالب", "error");
-      return false;
-    }
-
-    if (!code) {
-      showMessage("يرجى إدخال رمز الدخول", "error");
-      return false;
-    }
-
-    if (
-      !STORAGE ||
-      typeof STORAGE.saveStudent !== "function"
-    ) {
-      console.error("MEDStorage.saveStudent is unavailable");
-
+  function login(name, code = "") {
+    if (!STORAGE) {
       showMessage(
-        "حدث خطأ في نظام حفظ بيانات الطالب",
+        "نظام حفظ البيانات غير جاهز. يرجى تحديث الصفحة.",
         "error"
       );
 
-      return false;
+      return {
+        success: false,
+        message: "Storage unavailable"
+      };
     }
 
-    const now = new Date().toISOString();
+    const studentName = String(name || "").trim();
+    const studentCode = String(code || "").trim();
 
-    const previousStudent = getSavedStudent();
+    if (!studentName) {
+      showMessage(
+        "يرجى إدخال اسم الطالب",
+        "warning"
+      );
+
+      return {
+        success: false,
+        message: "Student name is required"
+      };
+    }
+
+    /*
+      Routine login:
+      No external account or database authentication.
+      Code is optional for the current local version.
+    */
+
+    const existingStudent =
+      STORAGE.getStudent?.() || null;
 
     const student = {
-      id: previousStudent?.id || generateStudentID(),
-      name: name,
-      code: code,
-      loginDate: previousStudent?.loginDate || now,
-      lastLogin: now
+      id:
+        existingStudent?.id ||
+        STORAGE.createID?.("student") ||
+        ("student_" + Date.now()),
+
+      name: studentName,
+
+      code: studentCode,
+
+      avatar: existingStudent?.avatar || "",
+
+      role:
+        existingStudent?.role ||
+        "student",
+
+      createdAt:
+        existingStudent?.createdAt ||
+        new Date().toISOString(),
+
+      lastLogin:
+        new Date().toISOString()
     };
 
     try {
-      STORAGE.saveStudent(student);
+      const saved = STORAGE.saveStudent(student);
 
-      const savedStudent = getSavedStudent();
+      if (!saved) {
+        showMessage(
+          "تعذر حفظ بيانات الطالب. تحقق من التخزين المحلي.",
+          "error"
+        );
 
-      currentStudent = savedStudent || student;
+        return {
+          success: false,
+          message: "Could not save student"
+        };
+      }
+
+      currentStudent =
+        STORAGE.getStudent() || student;
+
+      showMainApplication();
 
       updateStudentUI(currentStudent);
 
-      document.dispatchEvent(
-        new CustomEvent("studentLoggedIn", {
+      /*
+        Notify other application modules
+      */
+
+      window.dispatchEvent(
+        new CustomEvent("MEDStudentLoggedIn", {
           detail: currentStudent
         })
       );
 
-      return true;
+      showMessage(
+        "تم تسجيل الدخول بنجاح",
+        "success"
+      );
+
+      return {
+        success: true,
+        student: currentStudent
+      };
 
     } catch (error) {
-      console.error("Student login error:", error);
+      console.error(
+        "Login error:",
+        error
+      );
 
       showMessage(
-        "تعذر حفظ بيانات تسجيل الدخول",
+        "حدث خطأ أثناء تسجيل الدخول",
         "error"
       );
 
-      return false;
+      return {
+        success: false,
+        message: error.message
+      };
     }
   }
 
   /* =======================================================
-     SESSION RESTORE
+     LOGIN FORM
+  ======================================================= */
+
+  function setupLoginForm() {
+    const form = getLoginForm();
+
+    if (!form) {
+      console.warn(
+        "Login form was not found."
+      );
+
+      return;
+    }
+
+    /*
+      Prevent duplicate listeners
+    */
+
+    if (form.dataset.medAuthBound === "true") {
+      return;
+    }
+
+    form.dataset.medAuthBound = "true";
+
+    form.addEventListener(
+      "submit",
+      function (event) {
+        event.preventDefault();
+
+        const nameInput = getNameInput();
+        const codeInput = getCodeInput();
+
+        const name =
+          nameInput?.value?.trim() || "";
+
+        const code =
+          codeInput?.value?.trim() || "";
+
+        const result = login(name, code);
+
+        if (result.success) {
+          /*
+            Clear form after successful login
+          */
+
+          if (codeInput) {
+            codeInput.value = "";
+          }
+
+          /*
+            Start application dashboard
+          */
+
+          if (
+            window.MEDApp &&
+            typeof window.MEDApp.navigateTo === "function"
+          ) {
+            window.MEDApp.navigateTo("dashboard");
+          }
+        }
+      }
+    );
+  }
+
+  /* =======================================================
+     SESSION RESTORATION
   ======================================================= */
 
   function restoreSession() {
-    try {
-      const student = getSavedStudent();
+    if (!STORAGE) {
+      showLoginScreen();
+      return false;
+    }
 
-      if (!student) {
+    try {
+      const student =
+        STORAGE.getStudent?.() || null;
+
+      if (!student || !student.name) {
         currentStudent = null;
+        showLoginScreen();
+
         return false;
       }
 
       currentStudent = student;
 
-      updateStudentUI(student);
+      showMainApplication();
 
-      document.dispatchEvent(
-        new CustomEvent("studentSessionRestored", {
-          detail: student
-        })
-      );
+      updateStudentUI(student);
 
       return true;
 
     } catch (error) {
-      console.error("Session restore error:", error);
+      console.error(
+        "Session restoration error:",
+        error
+      );
 
       currentStudent = null;
+
+      showLoginScreen();
 
       return false;
     }
@@ -242,17 +441,20 @@
 
   function logout() {
     try {
-      currentStudent = null;
-
-      if (
-        STORAGE &&
-        typeof STORAGE.deleteStudent === "function"
-      ) {
+      if (STORAGE) {
         STORAGE.deleteStudent();
       }
 
-      const nameInput = getElement("student-name");
-      const codeInput = getElement("student-code");
+      currentStudent = null;
+
+      showLoginScreen();
+
+      /*
+        Clear login fields
+      */
+
+      const nameInput = getNameInput();
+      const codeInput = getCodeInput();
 
       if (nameInput) {
         nameInput.value = "";
@@ -262,14 +464,17 @@
         codeInput.value = "";
       }
 
-      document.dispatchEvent(
-        new CustomEvent("studentLoggedOut")
+      window.dispatchEvent(
+        new CustomEvent("MEDStudentLoggedOut")
       );
 
       return true;
 
     } catch (error) {
-      console.error("Logout error:", error);
+      console.error(
+        "Logout error:",
+        error
+      );
 
       showMessage(
         "حدث خطأ أثناء تسجيل الخروج",
@@ -281,21 +486,15 @@
   }
 
   /* =======================================================
-     CURRENT STUDENT
+     SESSION FUNCTIONS
   ======================================================= */
 
   function getCurrentStudent() {
-    if (currentStudent) {
-      return currentStudent;
-    }
-
-    const savedStudent = getSavedStudent();
-
-    if (savedStudent) {
-      currentStudent = savedStudent;
-    }
-
-    return currentStudent;
+    return (
+      currentStudent ||
+      STORAGE?.getStudent?.() ||
+      null
+    );
   }
 
   function isLoggedIn() {
@@ -303,7 +502,7 @@
 
     return !!(
       student &&
-      (student.name || student.fullName)
+      student.name
     );
   }
 
@@ -312,7 +511,19 @@
   ======================================================= */
 
   function initialize() {
+    if (initialized) {
+      return;
+    }
+
+    initialized = true;
+
+    setupLoginForm();
+
     restoreSession();
+
+    console.log(
+      "MEDAuth initialized successfully."
+    );
   }
 
   /* =======================================================
@@ -320,14 +531,25 @@
   ======================================================= */
 
   window.MEDAuth = {
+
     initialize,
+    init: initialize,
+
     login,
     logout,
+
     restoreSession,
+
     getCurrentStudent,
     isLoggedIn,
+
     updateStudentUI,
     getInitials
+
   };
+
+  console.log(
+    "MEDAuth loaded successfully."
+  );
 
 })();
